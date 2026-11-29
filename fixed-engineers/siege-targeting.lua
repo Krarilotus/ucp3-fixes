@@ -13,8 +13,7 @@ local stopBody = {0x8B,0x44,0x24,0x04,0x69,0xC0,0x90,0x04,0,0,0x03,0xC1,0x33,0xC
   0x66,0x89,0x88,0xE6,0x08,0,0,0x66,0x89,0x88,0xA8,0x08,0,0,0xC2,0x04,0}
 
 local function prepare()
-  -- unit-handlers.find owns type-update functions; this site belongs to the
-  -- synchronized tribe-command dispatcher, outside that owner's boundaries.
+  -- This site belongs to the synchronized tribe-command dispatcher.
   local sites = {}
   for i, pattern in ipairs({attackPattern, groundPattern, dispatchPattern}) do
     local address = core.AOBScan(pattern)

@@ -22,7 +22,7 @@ MODULES = {
     'aiv-troops-behaviour': ('enabled',),
     'build-over-workers': ('buildings', 'walls'),
 }
-HELPERS = ('delivery', 'capture', 'hunting', 'unit-handlers', 'crew', 'unman', 'siege-targeting', 'behavior')
+HELPERS = ('delivery', 'capture', 'hunting', 'crew', 'unman', 'siege-targeting', 'behavior')
 
 
 def entry(name):

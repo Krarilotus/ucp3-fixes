@@ -1,6 +1,8 @@
 -- The original engine handlers retain ownership of crew records and casualties.
 -- Prepare all bindings before applying any patch. This is a draft correction;
 -- native lifecycle and collection integration acceptance are recorded in docs.
+-- Each guard signature is unique in both 1.41 executables and lies inside the
+-- native update handler of its unit type.
 local guards = {
   {39, "39 AE ? ? ? ? 0F 85 93 00 00 00 66 39 AE ? ? ? ? 0F 85 86 00 00 00"},
   {40, "39 96 ? ? ? ? 0F 85 8B 00 00 00 66 39 96 ? ? ? ? 0F 85 7E 00 00 00"},
@@ -18,12 +20,11 @@ local firePattern = "39 9E DC 09 00 00 66 89 86 4C 06 00 00 0F 8F 4A 01 00 00 " 
   "5F 66 89 AE B4 08 00 00 66 89 AE 0A 07 00 00 8B C5 5D " ..
   "89 9E DC 09 00 00 89 9E C4 08 00 00 66 C7 86 D4 08 00 00 72 00 5E 5B C2 0C 00"
 
-local function prepare(native)
-  native = native or require("unit-handlers").resolve()
+local function prepare()
   local sites, recordRoot = {}, nil
   for _, guard in ipairs(guards) do
     local kind, pattern = guard[1], guard[2]
-    local address = native.find(kind, pattern, 25)
+    local address = core.AOBScan(pattern)
     local cycle = core.readInteger(address + 2)
     local killed = core.readInteger(address + 15)
     local root = cycle - 0x2B0

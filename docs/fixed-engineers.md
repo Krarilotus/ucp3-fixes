@@ -24,7 +24,7 @@ corrections resolve and preflight before installation.
 | Capability | Reused owner / decision |
 |---|---|
 | Memory, patch byte compiler and initialization | UCP 3.0.7 core/cache (`77c6acc`), exercised by `tests/crew_framework.py`; no private patch manager |
-| Engine update handlers | Native dispatch table decoded from UCP AOB context; handler-bounded signatures and layout validation |
+| Engine update handlers | One `core.AOBScan` signature per guard, unique in both 1.41 executables and inside its handler (checked offline); layout validation. The unit update table is not read: Improved Siegeengines and Outpost Control replace entries in it |
 | Fatal fire | Original damage/calculation/attribution; interior classification correction preserves the AIC entry observer |
 | Dismount | Original synchronized group command, instruction 17; validate ID/UID then retain original loop and placement |
 | Direct siege attack | Original synchronized attack dispatcher and decoded native stop function; preserve the original aiming and projectile owner |
@@ -32,15 +32,15 @@ corrections resolve and preflight before installation.
 | AI recruitment/group policies | AIC Tactics, untouched; no policy code copied |
 | Tunnelers | ImprovedTunnelers for behaviour; AI Swapper 1.5.0 for starting counts/native initialization; neither required here |
 
-The module-local handler resolver is needed for the eight engine handlers. It
-resolves once at initialization and checks handler boundaries and instruction
-context. Signature uniqueness is checked offline. Crew correction allocates
+All sites resolve once at initialization and check their instruction context.
+Signature uniqueness is checked offline. Crew correction allocates
 217 bytes and replaces 66 original bytes;
 dismount allocates 83 bytes and replaces 7; target stop allocates 27 bytes and
 replaces 7. No per-tick Lua callback, scan or census. The target-stop site belongs
-to the tribe-command dispatcher, outside the bounded unit-handler resolver; it
-uses `core.AOBScan`, decoded branch/call targets, `core.callTo` and
-`core.insertCode` from the same framework version.
+to the tribe-command dispatcher; it uses `core.AOBScan`, decoded branch/call
+targets, `core.callTo` and `core.insertCode` from the same framework version. It
+calls the same native stop function as Improved Siegeengines' stop-to-fire, on a
+different event (a direct attack order instead of an AI engine's walk check).
 
 ## Settings and testing
 

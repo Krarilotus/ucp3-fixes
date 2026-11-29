@@ -6,21 +6,17 @@ from lupa.lua54 import LuaRuntime
 
 class EngineerEntryTests(unittest.TestCase):
     def test_default_off_explicit_on_and_idempotence(self):
-        for config, expected, resolved in ((None, 0, 0), ({}, 0, 0),
-                                           ({'crew_lifecycle': True,
-                                             'siege_target_stop': True}, 3, 1),
-                                           ({'crew_lifecycle': True}, 2, 1),
-                                           ({'siege_target_stop': True}, 1, 0),
-                                           ({'crew_lifecycle': True,
-                                             'siege_target_stop': False}, 2, 1),
-                                           ({'crew_lifecycle': False,
-                                             'siege_target_stop': False}, 0, 0)):
+        for config, expected in ((None, 0), ({}, 0),
+                                 ({'crew_lifecycle': True, 'siege_target_stop': True}, 3),
+                                 ({'crew_lifecycle': True}, 2),
+                                 ({'siege_target_stop': True}, 1),
+                                 ({'crew_lifecycle': True, 'siege_target_stop': False}, 2),
+                                 ({'crew_lifecycle': False, 'siege_target_stop': False}, 0)):
             lua, module = self.entry()
             settings = None if config is None else lua.table_from(config)
             module.enable(module, settings)
             module.enable(module, settings)
             self.assertEqual(lua.globals().installed, expected)
-            self.assertEqual(lua.globals().resolved, resolved)
 
     def test_failed_crew_preflight_leaves_siege_targeting_enabled(self):
         lua, module = self.entry()
@@ -42,15 +38,12 @@ class EngineerEntryTests(unittest.TestCase):
     def entry():
         lua = LuaRuntime(unpack_returned_tuples=True)
         lua.execute('''
-          resolved=0; installed=0
+          installed=0
           ERROR=2; errors={}
           function log(level, message)
             assert(level == ERROR)
             table.insert(errors, message)
           end
-          package.preload['unit-handlers']=function() return {resolve=function()
-            resolved=resolved+1; return {}
-          end} end
           local function factory() return {prepare=function()
             return function() installed=installed+1 end
           end} end

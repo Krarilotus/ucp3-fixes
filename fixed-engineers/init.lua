@@ -7,8 +7,7 @@ return {
     local crew, unman, targeting
     if crewEnabled then
       local ok, installCrew, installUnman = pcall(function()
-        local native = require("unit-handlers").resolve()
-        return require("crew").prepare(native), require("unman").prepare()
+        return require("crew").prepare(), require("unman").prepare()
       end)
       if ok then
         crew, unman = installCrew, installUnman
