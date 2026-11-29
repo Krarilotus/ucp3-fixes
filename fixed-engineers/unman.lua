@@ -21,7 +21,9 @@ local function prepare()
         "fixed-engineers: incompatible exit-equipment context")
     end
   end
-  matches(entry, {0x8B,0x44,0x24,0x40,0xF7,0xD8,0x1B,0xC0,0x83,0xE0,0x10})
+  -- The case's first six bytes (mov eax, [esp+0x40]; neg eax) are not checked: Improved
+  -- Siegeengines' siege tower passengers redirect them and continue at entry + 6.
+  matches(entry + 6, {0x1B,0xC0,0x83,0xE0,0x10})
   matches(entry + 0x3C, {0x39,0x93})
   matches(entry + 0x42, {0x0F,0x85})
   assert(entry + 0x48 + core.readInteger(entry + 0x44) == failure,

@@ -26,7 +26,7 @@ corrections resolve and preflight before installation.
 | Memory, patch byte compiler and initialization | UCP 3.0.7 core/cache (`77c6acc`), exercised by `tests/crew_framework.py`; no private patch manager |
 | Engine update handlers | One `core.AOBScan` signature per guard, unique in both 1.41 executables and inside its handler (checked offline); layout validation. The unit update table is not read: Improved Siegeengines and Outpost Control replace entries in it |
 | Fatal fire | Original damage/calculation/attribution; interior classification correction preserves the AIC entry observer |
-| Dismount | Original synchronized group command, instruction 17; validate ID/UID then retain original loop and placement |
+| Dismount | Original synchronized group command, instruction 17; validate ID/UID then retain original loop and placement. The case's first six bytes are not checked: Improved Siegeengines' siege tower passengers redirect them |
 | Direct siege attack | Original synchronized attack dispatcher and decoded native stop function; preserve the original aiming and projectile owner |
 | Variant capacity | Framework `data.version.isExtreme()` and independently checked native context; no fixed executable bindings |
 | AI recruitment/group policies | AIC Tactics, untouched; no policy code copied |
