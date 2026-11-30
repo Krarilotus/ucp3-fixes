@@ -1,0 +1,5 @@
+enabled: "Ganze Karte auf der Minikarte zeigen"
+enabled_tooltip: "Skaliert die ganze Karte auf jeder Kartengröße auf die Minikarte, statt einen vergrößerten Ausschnitt zu scrollen. Klicks, Einheitenbefehle und der Rahmen des sichtbaren Bereichs passen zur skalierten Minikarte."
+qol: "Komfort"
+tags.qol: "Komfort"
+cat_display_camera: Anzeige und Kamera

@@ -56,7 +56,7 @@ and GUI Customizations checks remain pending.
 
 ## Try it in single-player
 
-Build `worker-delivery-fix-0.2.0.zip` with
+Build `worker-delivery-fix-0.2.1.zip` with
 `python tools/build_modules.py --output ./local-packages`, then put that ZIP in
 `ucp/modules/`. It is unsigned, so enable **Disable Security** for this local
 test, select **Worker Delivery Fix** in Content, and turn its Bugfixes switch

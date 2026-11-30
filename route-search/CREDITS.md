@@ -4,8 +4,9 @@ Module implementation and UCP integration: Krarilotus / UCP contributors.
 
 The two route features this module was made for are Monsterfish's: Smarter Pathing's
 assassin shortcut and Gatehouse Fixes' route rules, which both redirect the same game
-call. No code from those modules is part of route-search; their policies stay in their
-own repositories.
+call. The call-site and search signatures extend those of Gatehouse Fixes
+(https://github.com/Monsterfisch/SmarterGatehouses). No other code from those modules
+is part of route-search; their policies stay in their own repositories.
 
 Stronghold Crusader and its original game assets/code: Firefly Studios.
 UCP framework and reused subsystem APIs: the Unofficial Crusader Patch contributors.

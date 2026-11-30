@@ -1,0 +1,5 @@
+enabled: "Az egész térkép a minitérképen"
+enabled_tooltip: "Minden térképméretnél az egész térképet a minitérképre méretezi a nagyított, görgetett kivágás helyett. A kattintások, az egységparancsok és a látható terület kerete a méretezett minitérképhez igazodik."
+qol: "Kényelmi funkciók"
+tags.qol: "Kényelmi funkciók"
+cat_display_camera: Megjelenítés és kamera

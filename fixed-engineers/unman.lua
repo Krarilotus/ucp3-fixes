@@ -6,9 +6,6 @@ local tailPattern = "0F BF 93 ? ? ? ? 83 C0 01 3B C2 89 44 24 34 0F 8C ? ? ? ? "
   "8B 44 24 38 50 B9 ? ? ? ? 66 C7 83 ? ? ? ? 00 00"
 local function prepare()
   local dispatch = core.AOBScan(dispatchPattern)
-  assert(core.scanForAOB(dispatchPattern) == dispatch
-      and core.scanForAOB(dispatchPattern, dispatch + 1) == nil,
-    "fixed-engineers: ambiguous command dispatch")
   local extreme = data.version.isExtreme()
   assert(core.readInteger(dispatch - 33) == (extreme and 0x688 or 0x334),
     "fixed-engineers: incompatible command group layout")
@@ -24,7 +21,9 @@ local function prepare()
         "fixed-engineers: incompatible exit-equipment context")
     end
   end
-  matches(entry, {0x8B,0x44,0x24,0x40,0xF7,0xD8,0x1B,0xC0,0x83,0xE0,0x10})
+  -- The case's first six bytes (mov eax, [esp+0x40]; neg eax) are not checked: Improved
+  -- Siegeengines' siege tower passengers redirect them and continue at entry + 6.
+  matches(entry + 6, {0x1B,0xC0,0x83,0xE0,0x10})
   matches(entry + 0x3C, {0x39,0x93})
   matches(entry + 0x42, {0x0F,0x85})
   assert(entry + 0x48 + core.readInteger(entry + 0x44) == failure,
@@ -41,8 +40,6 @@ local function prepare()
     "fixed-engineers: inconsistent exit-equipment record layout")
   local tail = core.AOBScan(tailPattern)
   assert(tail > site and tail + 41 < failure
-      and core.scanForAOB(tailPattern) == tail
-      and core.scanForAOB(tailPattern, tail + 1) == nil
       and tail + 22 + core.readInteger(tail + 18) == loop
       and core.readInteger(tail + 3) == root + 0x3B4,
     "fixed-engineers: incompatible exit-equipment continuation")
