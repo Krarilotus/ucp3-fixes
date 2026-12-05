@@ -52,13 +52,12 @@ them in the Store but rejects them at install.
 | Package | Family label | Selects |
 | --- | --- | --- |
 | [ucp3-basics](ucp3-basics/) (root) | Basics | UCP2 Legacy Defaults and Graphics API Replacer; no settings |
-| [ucp3-basics-fixes](ucp3-basics-fixes/) | Basics + Fixes | UCP3 Basics and UCP3 Fixes |
-| [ucp3-recommended](ucp3-recommended/) | Recommended | UCP3 Basics, UCP3 Fixes, ConqueringArabia, Build Over Workers (all switches on) and Interface and Visual Fixes' lobby map descriptions and Load in the skirmish lobby |
+| [ucp3-basics-fixes](ucp3-basics-fixes/) | Basics + Fixes | UCP2 Legacy Defaults, Graphics API Replacer and UCP3 Fixes |
+| [ucp3-recommended](ucp3-recommended/) | Recommended (default) | UCP2 Legacy Defaults, Graphics API Replacer, UCP3 Fixes, ConqueringArabia, Build Over Workers (all switches on) and Interface and Visual Fixes' lobby map descriptions and Load in the skirmish lobby |
 
-Basics has no configuration demands, so it never claims the family slot when another
-member depends on it. The members differ only in modules that write no save data: a
-save made with one member loads and keeps playing under the others (tested on Crusader
-and Extreme 1.41). None of them adds snow textures or gameplay rebalancing;
+Each choice selects its prerequisites directly. The modules that differ between choices
+write no save data. A save made with one member loads and keeps playing under the
+others (tested on Crusader and Extreme 1.41). None adds snow textures or gameplay rebalancing;
 Recommended's Build Over Workers placement can be switched off.
 
 The [extension ownership review](docs/extension-ownership.md) maps related
