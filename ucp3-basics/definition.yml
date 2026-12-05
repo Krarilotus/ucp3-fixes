@@ -1,7 +1,7 @@
 name: ucp3-basics
 display-name: UCP3 Basics
 author: UCP contributors
-version: 1.0.0
+version: 1.0.1
 type: plugin
 game:
 - SHC==1.41
@@ -9,6 +9,8 @@ game:
 family:
 - name: ucp3
   root: true
+  members: [ucp3-basics-fixes, ucp3-recommended]
+  default: ucp3-recommended
 tags:
 - modpack
 meta:

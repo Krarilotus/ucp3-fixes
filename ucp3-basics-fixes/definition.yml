@@ -1,7 +1,7 @@
 name: ucp3-basics-fixes
 display-name: UCP3 Basics + Fixes
 author: UCP contributors
-version: 1.0.0
+version: 1.0.1
 type: plugin
 game:
 - SHC==1.41
@@ -16,5 +16,6 @@ meta:
 dependencies:
   framework: ^3.0.7
   frontend: '>=1.0.17 <2.0.0'
-  ucp3-basics: ^1.0.0
+  ucp2-legacy-defaults: ^2.15.1
+  graphicsApiReplacer: ^1.3.0
   ucp3-fixes: ^0.2.0

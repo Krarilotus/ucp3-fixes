@@ -37,17 +37,18 @@ FIXES_SUGGESTED = {
     'audio-fixes.startup-sfx-volume', 'audio-fixes.video-fx-volume', 'audio-fixes.positional-audio',
     'scenario-settings-fix.map_settings',
 }
+BASICS_DEPENDENCIES = {'ucp2-legacy-defaults': '^2.15.1', 'graphicsApiReplacer': '^1.3.0'}
 MEMBERS = {
     'ucp3-basics': dict(
         display='UCP3 Basics', label='Basics', root=True, tags=['modpack'], suggested=None,
-        dependencies={'ucp2-legacy-defaults': '^2.15.1', 'graphicsApiReplacer': '^1.3.0'}),
+        dependencies=BASICS_DEPENDENCIES),
     'ucp3-basics-fixes': dict(
         display='UCP3 Basics + Fixes', label='Basics + Fixes', root=False, tags=['modpack', 'bugfixes'],
-        suggested=None, dependencies={'ucp3-basics': '^1.0.0', 'ucp3-fixes': '^0.2.0'}),
+        suggested=None, dependencies={**BASICS_DEPENDENCIES, 'ucp3-fixes': '^0.2.0'}),
     'ucp3-recommended': dict(
         display='UCP3 Recommended', label='Recommended', root=False,
         tags=['modpack', 'bugfixes', 'textures', 'interface'],
-        dependencies={'ucp3-basics': '^1.0.0', 'ucp3-fixes': '^0.2.0', 'ConqueringArabia': '^1.0.3',
+        dependencies={**BASICS_DEPENDENCIES, 'ucp3-fixes': '^0.2.0', 'ConqueringArabia': '^1.0.3',
                       'build-over-workers': '^1.1.0', 'interface-visual-fixes': '^0.2.0'},
         # Build Over Workers with every switch on, and the two interface features.
         suggested={'interface-visual-fixes.lobby-map-descriptions', 'interface-visual-fixes.lobby-load',
@@ -146,6 +147,8 @@ class SetupFamilyTests(unittest.TestCase):
                 members.append(path.parent.name)
                 if entry.get('root') is True:
                     roots.append(path.parent.name)
+                    self.assertCountEqual(entry['members'], set(MEMBERS) - {path.parent.name})
+                    self.assertEqual(entry['default'], 'ucp3-recommended')
         self.assertEqual(roots, ['ucp3-basics'])
         self.assertEqual(sorted(members), sorted(MEMBERS))
 
@@ -155,16 +158,15 @@ class SetupFamilyTests(unittest.TestCase):
                 member = definition(name)
                 self.assertEqual((member['name'], member['type'], member['version'], member['author'],
                                   member['display-name']),
-                                 (name, 'plugin', '1.0.0', 'UCP contributors', expected['display']))
-                self.assertEqual(member['family'], [{'name': FAMILY, 'root': True}] if expected['root']
-                                 else [{'name': FAMILY}])
+                                 (name, 'plugin', '1.0.1', 'UCP contributors', expected['display']))
+                self.assertEqual([entry['name'] for entry in member['family']], [FAMILY])
+                self.assertEqual(member['family'][0].get('root', False), expected['root'])
                 self.assertEqual(member['tags'], expected['tags'])
                 self.assertEqual(member['dependencies'],
                                  {'framework': '^3.0.7', 'frontend': FAMILY_FRONTEND, **expected['dependencies']})
                 self.assertFalse((ROOT / name / 'init.lua').exists())
 
     def test_root_and_fixes_member_have_no_configuration_demands(self):
-        # A dependency-only root never claims the family slot of a member that depends on it.
         self.assertIsNone(suggestions('ucp3-basics'))
         self.assertIsNone(suggestions('ucp3-basics-fixes'))
         self.assertFalse((ROOT / 'ucp3-basics' / 'options.yml').exists())
