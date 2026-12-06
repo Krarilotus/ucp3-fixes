@@ -18,24 +18,22 @@ FAMILY_FRONTEND = '>=1.0.17 <2.0.0'
 FIXES = 'ucp3-fixes'
 FIXES_DEPENDENCIES = {
     'framework': '^3.0.7', 'frontend': '^1.0.2',
-    'worker-delivery-fix': '^0.2.1', 'gatehouse-capture-fix': '^0.2.1',
-    'hunter-targeting-fix': '^0.2.1', 'fixed-engineers': '^0.3.1',
-    'hopfarm-limit-fix': '^0.2.1', 'aiv-troops-behaviour': '^0.3.3',
+    'worker-delivery-fix': '^0.2.2', 'gatehouse-capture-fix': '^0.2.2',
+    'hunter-targeting-fix': '^0.2.2', 'fixed-engineers': '^0.3.1',
+    'hopfarm-limit-fix': '^0.2.2', 'aiv-troops-behaviour': '^0.3.3',
     'interface-visual-fixes': '^0.2.0', 'audio-fixes': '^0.2.0',
-    'scenario-settings-fix': '^0.1.0',
+    'scenario-settings-fix': '^0.1.1',
 }
-# Every option URL UCP3 Fixes turns on. Interface & Visual's two
-# interface features and its Ghost Objects repair are deliberately absent.
+# Every option URL UCP3 Fixes turns on. Single-feature modules are on by default;
+# Interface & Visual's two interface features and its Ghost Objects repair are
+# deliberately absent.
 FIXES_SUGGESTED = {
-    'worker-delivery-fix.reachable_delivery', 'gatehouse-capture-fix.living_gatehouse_occupants',
-    'hunter-targeting-fix.hunter_targeting', 'fixed-engineers.siege_target_stop',
-    'fixed-engineers.crew_lifecycle', 'hopfarm-limit-fix.enabled', 'aiv-troops-behaviour.enabled',
+    'fixed-engineers.siege_target_stop', 'fixed-engineers.crew_lifecycle', 'aiv-troops-behaviour.enabled',
     'interface-visual-fixes.clear-unique-building-preview',
     'interface-visual-fixes.building-preview-during-camera-movement',
     'interface-visual-fixes.distinct-dead-tree-sprites', 'interface-visual-fixes.tower-door-height',
     'interface-visual-fixes.cliff-texture-direction',
     'audio-fixes.startup-sfx-volume', 'audio-fixes.video-fx-volume', 'audio-fixes.positional-audio',
-    'scenario-settings-fix.map_settings',
 }
 BASICS_DEPENDENCIES = {'ucp2-legacy-defaults': '^2.15.1', 'graphicsApiReplacer': '^1.3.0'}
 MEMBERS = {
@@ -118,7 +116,7 @@ class FixesPluginTests(unittest.TestCase):
     def test_plugin_depends_on_the_neutral_fix_modules(self):
         fixes = definition(FIXES)
         self.assertEqual((fixes['type'], fixes['version'], fixes['display-name']),
-                         ('plugin', '0.2.4', 'UCP3 Fixes'))
+                         ('plugin', '0.2.5', 'UCP3 Fixes'))
         self.assertNotIn('family', fixes)
         self.assertEqual(fixes['dependencies'], FIXES_DEPENDENCIES)
         self.assertNotIn('smarter-gatehouses', fixes['dependencies'])

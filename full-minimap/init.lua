@@ -500,7 +500,8 @@ end
 local M = {}
 
 function M:enable(config)
-  if type(config) ~= "table" or config.enabled ~= true then
+  local on = config and config.enabled
+  if on ~= nil and on ~= true then
     return
   end
 

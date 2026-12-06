@@ -24,8 +24,8 @@ The 3.0.7 extension-store branch was checked at
   before writing. They now use the same `UCP2Switch` / AI / Fixes presentation.
 - Module selection already makes the fixes independently optional. The new
   boolean options additionally allow configuration plugins to disable them.
-  Every fix is off by default, so a selected module keeps the game's behaviour
-  until its fix is switched on. Per-AI caps and
+  The hop farm fix is on once selected; the AIV module's switches start off.
+  A config without the option keeps the game's behaviour. Per-AI caps and
   per-row controls would change the scope and are not necessary for these fixes.
 - Keeping the modules self-contained is preferable to a shared runtime helper
   dependency for two short entry points. AIV offsets are now a named list.
@@ -51,9 +51,12 @@ Gatehouse Capture Fix's occupancy signature matched exactly once in each local
 1.41 executable: SHC at `0x422600`, Extreme at `0x422610`. The native selectable
 field is `0x2A4` bytes into a unit; the dying field is `0x2A0`. The patch is
 resolved from the matched instruction, not from these reference addresses.
+The lord's troop value is added at the occupant count 0x29 bytes into the
+match (SHC `0x422629`, Extreme `0x422639`); the unit type offset comes from the
+matched `movsx eax, word ptr [esi+...]`.
 `python tests/check_gatehouse_capture.py --framework <3.0.7/core.lua> <SHC.exe> <Extreme.exe>` executes the
 installed patch code in isolation and checks living, dying and unselectable
-occupants. This is static/emulated evidence only, not gameplay acceptance.
+occupants, and that a lord adds 1 for its own player. This is static/emulated evidence only, not gameplay acceptance.
 
 Read-only inspection of these installed executables found exactly one match for
 each module, inside an executable PE section. No executable was modified.

@@ -3,7 +3,7 @@
 Turns on reviewed bug fixes for Stronghold Crusader and Crusader Extreme 1.41:
 
 - workers deliver to granaries and armories they can reach when the keep route is blocked;
-- fallen troops no longer capture or defend gatehouses;
+- fallen troops no longer capture or defend gatehouses, and a lord takes a gatehouse for its own player;
 - hunters target nearby deer and move closer when a shot is blocked;
 - siege crews are cleaned up correctly, and catapults and trebuchets stop moving when ordered to attack a unit;
 - AI hop farms count towards the AI's farm limit;

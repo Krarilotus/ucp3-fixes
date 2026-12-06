@@ -9,11 +9,12 @@ import pefile
 from test_modules import aob, unique_hit
 from lupa.lua54 import LuaRuntime
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
-from unicorn.x86_const import UC_X86_REG_ESI, UC_X86_REG_ESP
+from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_EDI, UC_X86_REG_ESI, UC_X86_REG_ESP
 
 
 MODULE = Path(__file__).resolve().parents[1] / 'gatehouse-capture-fix'
 CAVE = 0x3000000
+LORD = 55
 
 
 def check(path, framework):
@@ -46,7 +47,8 @@ def check(path, framework):
     core.readInteger = lambda address: int.from_bytes(read(address, 4), 'little')
     core.readByte = lambda address: read(address, 1)[0]
     core.readBytes = lambda address, count: lua.table_from(read(address, count))
-    core.allocateCode = lambda count: CAVE
+    caves = iter(range(CAVE, CAVE + 0x1000, 0x100))
+    core.allocateCode = lambda count: next(caves)
     core.writeCode = write_code
 
     install = lua.execute('return require("capture").prepare()')
@@ -84,7 +86,32 @@ def check(path, framework):
         uc.hook_add(UC_HOOK_CODE, stop)
         uc.emu_start(site, skip + 1, count=12)
         assert reached == [expected], (path, dying, selectable_flag, reached)
-    return f'{path.name}: one binding; live occupants count, dying and unselectable occupants do not'
+
+    # The occupant's troop value (EAX) is added for its owner (EDI); a lord adds 1.
+    count = site + 0x23
+    assert read(count, 1) == bytes([0xE9]) and image[count-base:count-base+2] == bytes([0x8B, 0x1D])
+    unit_type = int.from_bytes(image[site+0xd-base:site+0x11-base], 'little')
+    for kind, value, expected in ((LORD, 0, 1), (22, 5, 5), (LORD + 1, 0, 0)):
+        uc = Uc(UC_ARCH_X86, UC_MODE_32)
+        uc.mem_map(count & ~0xfff, 0x2000)
+        uc.mem_write(count & ~0xfff, read(count & ~0xfff, 0x2000))
+        uc.mem_map(CAVE, 0x1000)
+        uc.mem_write(CAVE, read(CAVE, 0x1000))
+        uc.mem_map(unit_type & ~0xfff, 0x1000)
+        uc.mem_write(unit_type, kind.to_bytes(2, 'little'))
+        building = int.from_bytes(image[count+2-base:count+6-base], 'little')
+        if building & ~0xfff != unit_type & ~0xfff:
+            uc.mem_map(building & ~0xfff, 0x1000)
+        uc.mem_map(0x3200000, 0x1000)
+        uc.reg_write(UC_X86_REG_ESI, 0)
+        uc.reg_write(UC_X86_REG_EDI, 2)
+        uc.reg_write(UC_X86_REG_EAX, value)
+        uc.reg_write(UC_X86_REG_ESP, 0x3200f00)
+        uc.emu_start(count, count + 10, count=12)
+        added = int.from_bytes(uc.mem_read(0x3200f00 + 2 * 4 + 0x38, 4), 'little')
+        assert added == expected, (path, kind, value, added)
+    return (f'{path.name}: one binding; live occupants count, dying and unselectable occupants do not; '
+            'a lord counts 1 for its own player')
 
 
 if __name__ == '__main__':

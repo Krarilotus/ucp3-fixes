@@ -1,6 +1,7 @@
 return {
   enable = function(self, config)
-    if self.applied or not (config and config.map_settings == true) then return end
+    local on = config and config.map_settings
+    if self.applied or (on ~= nil and on ~= true) then return end
     local ok, install = pcall(require("availability").prepare)
     if not ok then
       log(ERROR, "Map availability settings are off: " .. tostring(install))

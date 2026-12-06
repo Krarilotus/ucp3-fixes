@@ -3,7 +3,7 @@
 Stronghold Crusader ve Crusader Extreme 1.41 için incelenmiş hata düzeltmelerini açar:
 
 - iç kaleden gelen yol kapalıyken işçiler ulaşabildikleri ambar ve cephaneliklere teslimat yapar;
-- ölen askerler artık kapıları ele geçirmez veya savunmaz;
+- ölen askerler artık kapıları ele geçirmez veya savunmaz; lord kapıyı kendi oyuncusu için ele geçirir;
 - avcılar yakındaki geyikleri hedef alır ve atış engellenirse yaklaşır;
 - kuşatma mürettebatı düzgün biçimde temizlenir, mancınıklar ve trebuşeler bir birime saldırı emri alınca durur;
 - yapay zekânın şerbetçiotu çiftlikleri çiftlik sınırına dâhil edilir;

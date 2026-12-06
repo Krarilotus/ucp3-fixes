@@ -3,7 +3,7 @@
 Activa correcciones de errores revisadas para Stronghold Crusader y Crusader Extreme 1.41:
 
 - los trabajadores entregan mercancías a graneros y arsenales accesibles cuando la ruta desde la fortaleza está bloqueada;
-- las tropas caídas ya no capturan ni defienden las puertas;
+- las tropas caídas ya no capturan ni defienden las puertas, y un señor toma una puerta para su propio jugador;
 - los cazadores apuntan a ciervos cercanos y se acercan si el disparo está bloqueado;
 - las dotaciones de asedio se limpian correctamente, y las catapultas y trabuquetes se detienen al recibir la orden de atacar una unidad;
 - las granjas de lúpulo de la IA cuentan para su límite de granjas;

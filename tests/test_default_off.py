@@ -1,7 +1,8 @@
-"""Every fix module touches the game only when its switch is exactly `true`.
+"""Every fix module touches the game only when its switch is `true`, or absent for a
+module that defaults on.
 
-Each entry point runs with a core and helper modules that record every call. Absent,
-empty, false and wrong-type values must leave no trace; `true` must start the scan.
+Each entry point runs with a core and helper modules that record every call. False and
+wrong-type values must leave no trace; `true` must start the scan.
 """
 from contextlib import suppress
 from pathlib import Path
@@ -22,6 +23,8 @@ MODULES = {
     'aiv-troops-behaviour': ('enabled',),
     'build-over-workers': ('buildings', 'walls'),
 }
+# Modules whose switch defaults on: an absent switch (or no config) starts the scan too.
+DEFAULT_ON = {'worker-delivery-fix', 'gatehouse-capture-fix', 'hunter-targeting-fix', 'hopfarm-limit-fix'}
 HELPERS = ('delivery', 'capture', 'hunting', 'crew', 'unman', 'siege-targeting', 'behavior')
 
 
@@ -61,7 +64,7 @@ class DefaultOffTests(unittest.TestCase):
                             config = lua.table()
                         else:
                             config = lua.table_from({switch: value})
-                        if value is True:
+                        if value is True or (name in DEFAULT_ON and value in (None, MISSING)):
                             # The recorder stops at the first call; a fix that warns and stays off returns.
                             with suppress(LuaError):
                                 module.enable(module, config)

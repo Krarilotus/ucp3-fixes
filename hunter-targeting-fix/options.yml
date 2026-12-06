@@ -2,11 +2,11 @@ meta:
   version: 1.0.0
 options:
 - name: hunter_targeting
-  category: ['{{bugfixes}}', '{{cat_unit_orders}}']
+  category: ['{{title}}']
   display: UCP2Switch
   header: '{{hunter_targeting}}'
   text: '{{hunter_targeting_descr}}'
   url: hunter-targeting-fix.hunter_targeting
   contents:
     type: boolean
-    value: false
+    value: true

@@ -19,8 +19,7 @@ class PackagingTests(unittest.TestCase):
         for language in LANGUAGES:
             labels = {
                 yaml.safe_load((ROOT / name / 'locale' / f'{language}.yml').read_text(encoding='utf-8'))['bugfixes']
-                for name in ('fixed-engineers', 'worker-delivery-fix',
-                             'gatehouse-capture-fix', 'hunter-targeting-fix', 'build-over-workers')
+                for name in ('fixed-engineers', 'build-over-workers')
             }
             self.assertEqual(len(labels), 1, language)
 

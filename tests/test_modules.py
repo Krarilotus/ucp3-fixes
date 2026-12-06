@@ -17,7 +17,7 @@ FIXTURES = {
     HOP: bytes.fromhex('0F B7 0A 66 83 F9 1E 74 0C 66 83 F9 20 74 06 66 83 F9 21 75 11 85 FF'),
     AIV: bytes.fromhex('83 7C 24 1C 09 8B 44 24 38 C7 00 00 00 00 00 0F 84 32 03 00 00 83 7C 24 1C 0B 0F 84 27 03 00 00 83 7C 24 1C 12 0F 84 1C 03 00 00'),
 }
-# The modules default to off; tests that check the patch switch them on explicitly.
+# Tests that check the patch switch the module on explicitly.
 ON = {'enabled': True}
 
 
@@ -105,17 +105,19 @@ class ModuleTests(unittest.TestCase):
                 self.assertEqual(len(h.scans), 1)
                 self.assertEqual(h.scans[0][1], 0)
 
-    def test_unconfigured_module_keeps_game_behaviour(self):
+    def test_unconfigured_module_uses_its_default(self):
+        # The hop farm fix defaults on; AIV troop behaviour defaults off.
         for name, fixture in FIXTURES.items():
+            on = name == HOP
             for config in ({}, {'enabled': None}):
                 with self.subTest(module=name, config=config):
                     h = ModuleHarness(name, fixture)
                     h.enable(config)
-                    self.assertEqual((h.scans, h.writes), ([], []))
-                    self.assertFalse(h.module.applied)
+                    self.assertEqual(bool(h.writes), on)
+                    self.assertEqual(bool(h.module.applied), on)
             h = ModuleHarness(name, fixture)
             h.module.enable(h.module, None)
-            self.assertEqual((h.scans, h.writes), ([], []))
+            self.assertEqual(bool(h.writes), on)
 
     def test_configured_on_applies_the_fix(self):
         for name, fixture in FIXTURES.items():
@@ -212,7 +214,7 @@ class ModuleTests(unittest.TestCase):
                 options_text = (folder / 'options.yml').read_text(encoding='utf-8')
                 option = yaml.safe_load(options_text)['options'][0]
                 self.assertEqual(option['url'], name + '.enabled')
-                self.assertIs(option['contents']['value'], False, 'vanilla default: off unless configured')
+                self.assertIs(option['contents']['value'], name == HOP, 'single-feature modules are on by default')
                 keys = set(re.findall(r'{{(.*?)}}', options_text))
                 for lang in ('en', 'de'):
                     locale = yaml.safe_load((folder / 'locale' / (lang + '.yml')).read_text(encoding='utf-8'))
