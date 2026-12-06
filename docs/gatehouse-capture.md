@@ -43,3 +43,4 @@ Suggested single-player test:
   unless you saved it on.
 - **0.2.2:** A lord counts for its own player. The switch is on by default and heads
   the module's own section.
+- **0.2.3:** The switch sits under Bugfixes → Gates and capture.

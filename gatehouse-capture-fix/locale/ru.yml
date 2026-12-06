@@ -1,4 +1,5 @@
-title: Исправление захвата ворот
+bugfixes: Исправления ошибок
 living_gatehouse_occupants: "Правильный контроль ворот"
 living_gatehouse_occupants_descr: "Павшие воины больше не учитываются, а лорд учитывается за своего игрока."
 tags.bugfixes: Исправления
+cat_gates_capture: Ворота и захват

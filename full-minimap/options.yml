@@ -8,6 +8,7 @@ options:
   header: '{{enabled}}'
   text: '{{enabled_tooltip}}'
   category:
-  - '{{title}}'
+  - '{{qol}}'
+  - '{{cat_display_camera}}'
 meta:
   version: 1.0.0

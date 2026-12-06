@@ -1,4 +1,5 @@
-title: Tam Mini Harita
 enabled: "Tüm haritayı mini haritada göster"
 enabled_tooltip: "Kaydırılan yakınlaştırılmış bir pencere yerine, her harita boyutunda tüm haritayı mini haritaya sığdırır. Tıklamalar, birlik emirleri ve görünür alan çerçevesi ölçeklenen mini haritaya uyar."
 tags.qol: "Kullanım kolaylığı"
+qol: "Kullanım kolaylığı"
+cat_display_camera: Görüntü ve kamera

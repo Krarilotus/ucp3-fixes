@@ -1,4 +1,5 @@
-title: Korrektur der Torhauseroberung
+bugfixes: Fehlerkorrekturen
 living_gatehouse_occupants: "Korrekte Torhaus-Kontrolle"
 living_gatehouse_occupants_descr: "Gefallene Truppen zählen nicht mehr, und ein Lord zählt für seinen eigenen Spieler."
 tags.bugfixes: Fehlerkorrekturen
+cat_gates_capture: Tore und Einnahme

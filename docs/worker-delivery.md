@@ -87,3 +87,4 @@ editor check has not yet been run.
   buildings" (0.1.2 stopped the game at startup there). The fix is off by default;
   after updating, switch it on in Customizations unless you saved it on.
 - **0.2.2:** The switch is on by default and heads the module's own section.
+- **0.2.3:** The switch sits under Bugfixes → Worker routes and deliveries.

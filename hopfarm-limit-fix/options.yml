@@ -3,7 +3,9 @@ meta:
 options:
 - name: hopfarm_limit_fix
   category:
-  - '{{title}}'
+  - '{{ai}}'
+  - '{{fixes}}'
+  - '{{cat_production_supplies}}'
   display: UCP2Switch
   header: '{{title}}'
   text: '{{description}}'
