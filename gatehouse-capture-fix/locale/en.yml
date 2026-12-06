@@ -1,4 +1,5 @@
-title: Gatehouse Capture Fix
+bugfixes: Bugfixes
 living_gatehouse_occupants: "Correct gatehouse control"
 living_gatehouse_occupants_descr: "Fallen troops no longer count, and a lord counts for its own player."
 tags.bugfixes: Bug fixes
+cat_gates_capture: Gates and capture

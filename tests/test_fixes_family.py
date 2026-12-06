@@ -18,11 +18,11 @@ FAMILY_FRONTEND = '>=1.0.17 <2.0.0'
 FIXES = 'ucp3-fixes'
 FIXES_DEPENDENCIES = {
     'framework': '^3.0.7', 'frontend': '^1.0.2',
-    'worker-delivery-fix': '^0.2.2', 'gatehouse-capture-fix': '^0.2.2',
-    'hunter-targeting-fix': '^0.2.2', 'fixed-engineers': '^0.3.1',
-    'hopfarm-limit-fix': '^0.2.2', 'aiv-troops-behaviour': '^0.3.3',
+    'worker-delivery-fix': '^0.2.3', 'gatehouse-capture-fix': '^0.2.3',
+    'hunter-targeting-fix': '^0.2.3', 'fixed-engineers': '^0.3.1',
+    'hopfarm-limit-fix': '^0.2.3', 'aiv-troops-behaviour': '^0.3.3',
     'interface-visual-fixes': '^0.2.0', 'audio-fixes': '^0.2.0',
-    'scenario-settings-fix': '^0.1.1',
+    'scenario-settings-fix': '^0.1.2',
 }
 # Every option URL UCP3 Fixes turns on. Single-feature modules are on by default;
 # Interface & Visual's two interface features and its Ghost Objects repair are

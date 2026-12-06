@@ -1,6 +1,9 @@
+ai: MI
+fixes: Javítások
 title: 'MI: Komlófarmok számlálásának javítása'
 description: A komlófarmokat is beleszámítja az MI farmkorlátjába. A korlát változatlan. Módosítás után
   indítsd újra a játékot.
 tags.ai: MI
 tags.economy: Gazdaság
 tags.bugfixes: Hibajavítások
+cat_production_supplies: Termelés és ellátás

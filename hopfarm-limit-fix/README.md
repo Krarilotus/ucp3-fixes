@@ -91,3 +91,4 @@ recruitment collapse is made.
 - **0.2.0:** The fix is off by default. After updating, switch it on in Customizations
   unless you saved it on.
 - **0.2.2:** The switch is on by default and heads the module's own section.
+- **0.2.3:** The switch sits under AI → Fixes → Production and supplies.

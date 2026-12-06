@@ -1,4 +1,5 @@
-title: Minimapa completo
 enabled: "Mostrar todo el mapa en el minimapa"
 enabled_tooltip: "Ajusta todo el mapa al minimapa en cualquier tamaño de mapa, en lugar de desplazar una vista ampliada. Los clics, las órdenes a las unidades y el marco del área visible siguen al minimapa ajustado."
 tags.qol: "Comodidad de juego"
+qol: "Comodidad de juego"
+cat_display_camera: Pantalla y cámara

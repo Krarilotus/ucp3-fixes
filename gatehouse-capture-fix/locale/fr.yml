@@ -1,4 +1,5 @@
-title: Correction de la capture des portes
+bugfixes: Corrections de bugs
 living_gatehouse_occupants: "Contrôle correct des portes"
 living_gatehouse_occupants_descr: "Les troupes tombées ne comptent plus, et un seigneur compte pour son propre joueur."
 tags.bugfixes: Corrections
+cat_gates_capture: Portes et capture

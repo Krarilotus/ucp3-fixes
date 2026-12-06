@@ -1,4 +1,5 @@
-title: 城门占领修复
+bugfixes: 错误修复
 living_gatehouse_occupants: "正确的城门控制权"
 living_gatehouse_occupants_descr: "阵亡部队不再计入，领主计入其所属玩家。"
 tags.bugfixes: 错误修复
+cat_gates_capture: 城门与占领

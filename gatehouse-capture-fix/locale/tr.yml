@@ -1,4 +1,5 @@
-title: Kapı ele geçirme düzeltmesi
+bugfixes: Hata düzeltmeleri
 living_gatehouse_occupants: "Doğru kapı binası kontrolü"
 living_gatehouse_occupants_descr: "Ölen birlikler artık sayılmaz; lord kendi oyuncusu için sayılır."
 tags.bugfixes: Hata düzeltmeleri
+cat_gates_capture: Kapılar ve ele geçirme

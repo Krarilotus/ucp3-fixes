@@ -1,4 +1,5 @@
-title: اصلاح تصرف دروازه
+bugfixes: رفع خطاها
 living_gatehouse_occupants: "کنترل درست دروازه"
 living_gatehouse_occupants_descr: "نیروهای کشته‌شده دیگر شمارش نمی‌شوند و ارباب برای بازیکن خودش شمارش می‌شود."
 tags.bugfixes: رفع اشکال
+cat_gates_capture: دروازه‌ها و تصرف

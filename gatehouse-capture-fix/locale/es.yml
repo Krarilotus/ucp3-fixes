@@ -1,4 +1,5 @@
-title: Corrección de captura de puertas
+bugfixes: Correcciones de errores
 living_gatehouse_occupants: "Control correcto de las puertas"
 living_gatehouse_occupants_descr: "Las tropas caídas dejan de contar y un señor cuenta para su propio jugador."
 tags.bugfixes: Correcciones
+cat_gates_capture: Puertas y captura

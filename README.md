@@ -93,14 +93,14 @@ the launch option **Disable Security**. Plugins (UCP3 Fixes and the UCP3 family)
 `ucp/plugins/<name>-<version>.zip`, which the launcher unpacks, and need no signature. Select the module in Content, then use its
 settings under **AI → AIV Troop Behaviour** for troop controls or **Bugfixes** for
 Fixed Engineers. Hop Farm Counting, Worker Delivery, Gatehouse Capture, Hunter
-Targeting, Scenario Settings and Full Minimap each have one switch, in a section
-named after the module; it is on once the module is selected. Changing a switch
+Targeting, Scenario Settings and Full Minimap each have one switch under the
+shared AI, Bugfixes or Quality of Life headings; it is on once the module is selected. Changing a switch
 requires restarting the game. Fixed Engineers' fixes and the AIV module's troop
 controls are off until switched on. The modules are not selected by default.
 
 Each module uses `core` and therefore has type `module`, not `plugin`. Their
-`UCP2Switch` controls follow the established AI or Bugfixes categories, except
-the one-switch modules, whose switch heads their own section.
+`UCP2Switch` controls follow the established AI, Bugfixes or Quality of Life
+categories.
 The fixes remain independently selectable. The AIV module's additional behaviour
 controls are opt-in and require aicloader, but no AI-swapping module. See its
 README for the Customizations defaults, AIC precedence and release limitations.

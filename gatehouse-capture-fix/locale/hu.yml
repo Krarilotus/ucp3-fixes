@@ -1,4 +1,5 @@
-title: Kapufoglalási javítás
+bugfixes: Hibajavítások
 living_gatehouse_occupants: "Helyes kapuház-birtoklás"
 living_gatehouse_occupants_descr: "Az elesett csapatok többé nem számítanak, az úr pedig a saját játékosának számít."
 tags.bugfixes: Hibajavítások
+cat_gates_capture: Kapuk és elfoglalás
