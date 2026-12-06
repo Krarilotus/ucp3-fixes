@@ -1,0 +1,20 @@
+name: true-minimap-colours-vanilla
+display-name: True Minimap Colours Vanilla
+author: Monsterfish
+version: 1.0.0
+type: plugin
+game:
+- SHC==1.41
+- SHCE==1.41
+family:
+- name: true-minimap-colours
+  root: true
+  members:
+  - true-minimap-colours-recommended
+  default: true-minimap-colours-recommended
+meta:
+  version: 1.0.0
+dependencies:
+  framework: ^3.0.8
+  frontend: '>=1.0.17 <2.0.0'
+  true-minimap-colours: ^1.1.0

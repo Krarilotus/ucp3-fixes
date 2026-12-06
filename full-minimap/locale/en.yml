@@ -3,3 +3,5 @@ enabled_tooltip: Scales the entire map to fit the minimap on every map size inst
 tags.qol: Quality of Life
 qol: Quality of Life
 cat_display_camera: Display and camera
+dot_size: "Unit dot size (pixels)"
+dot_size_tooltip: "Draws each unit on the minimap as a square of this many pixels. 1 = the game's size."
