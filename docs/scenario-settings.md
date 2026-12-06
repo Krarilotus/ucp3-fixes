@@ -16,8 +16,8 @@ availability is applied by the game in all of these starts already. Campaign
 missions keep the game's behaviour: several shipped campaign maps hold weapon
 and trade limits that the game has never applied.
 
-The **Bugfixes → Map availability settings** switch is off by default and needs
-a restart when changed. In multiplayer every player needs the same setting.
+The **Map availability settings** switch heads the module's own Customizations
+section, is on once the module is selected, and needs a restart when changed. In multiplayer every player needs the same setting.
 No save data is added; saved games keep the values the game was started with.
 A Custom Skirmish Trails mission that sets `recruitable_*`, `producible_*` or
 `tradeable_*` still overrides the map for those columns.

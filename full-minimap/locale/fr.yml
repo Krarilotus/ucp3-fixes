@@ -1,5 +1,4 @@
+title: Minicarte complète
 enabled: "Afficher toute la carte sur la minicarte"
 enabled_tooltip: "Met toute la carte à l'échelle de la minicarte, quelle que soit sa taille, au lieu de faire défiler une vue agrandie. Les clics, les ordres aux unités et le cadre de la zone visible suivent la minicarte mise à l'échelle."
-qol: "Qualité de vie"
 tags.qol: "Qualité de vie"
-cat_display_camera: Affichage et caméra

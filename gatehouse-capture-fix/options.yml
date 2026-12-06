@@ -2,11 +2,11 @@ meta:
   version: 1.0.0
 options:
 - name: living_gatehouse_occupants
-  category: ['{{bugfixes}}', '{{cat_gates_capture}}']
+  category: ['{{title}}']
   display: UCP2Switch
   header: '{{living_gatehouse_occupants}}'
   text: '{{living_gatehouse_occupants_descr}}'
   url: gatehouse-capture-fix.living_gatehouse_occupants
   contents:
     type: boolean
-    value: false
+    value: true

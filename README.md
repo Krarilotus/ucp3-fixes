@@ -3,7 +3,8 @@
 Bug fixes for Stronghold Crusader / Crusader Extreme 1.41, packaged as eight
 independently selectable UCP3 modules, plus four configuration plugins: UCP3
 Fixes, which turns the fixes on, and the UCP3 setup family (UCP3 Basics, UCP3
-Basics + Fixes, UCP3 Recommended). Every fix module is off by default. The hop farm
+Basics + Fixes, UCP3 Recommended). A module with one switch is on once selected; the
+switches of Fixed Engineers, AIV Troop Behaviour and Build Over Workers start off. The hop farm
 fix was created by Daniel Fleger (Samurai, Discord: D. Daniel). AIV Troop
 Behaviour builds on his original module and is mainly authored by Krarilotus. Fixed
 Engineers is maintained by UCP contributors. Each packaged module includes
@@ -24,12 +25,12 @@ to Improved Tunnelers and starting troops to AI Swapper.
 | [AI: AIV Troop Behaviour](aiv-troops-behaviour/) | Optional initial digging/defense assignments and defensive hold/patrol controls for 15 troop types, including slaves, with global defaults and per-AI AIC overrides. Includes the row 9/11/18 loading fix. |
 | [Fixed Engineers](docs/fixed-engineers.md) | Corrects siege crew cleanup, safe dismounting, and catapult/trebuchet attack-order stopping. In-game acceptance of this combined module remains pending. |
 | [Worker Delivery Fix](docs/worker-delivery.md) | Lets workers deliver to reachable granaries and armories when the keep route is blocked, and prevents AI from removing otherwise valid stores for that reason. Stockpiles use a different native check. In-game acceptance is pending. |
-| [Gatehouse Capture Fix](docs/gatehouse-capture.md) | Counts living troops, but not dying troops, for gatehouse capture and defense. In-game acceptance is pending. |
+| [Gatehouse Capture Fix](docs/gatehouse-capture.md) | Counts living troops, but not dying troops, for gatehouse capture and defense, and counts a lord for its own player. In-game acceptance is pending. |
 | [Hunter Targeting Fix](docs/hunter-targeting.md) | Lets hunters choose nearby deer and approach along their native path when a shot is blocked. In-game acceptance is pending. |
 | [Scenario Settings Fix](docs/scenario-settings.md) | Keeps the troops, weapons and goods a map forbids in the scenario editor forbidden in skirmish, multiplayer, trail and Play a Map games. Not part of the UCP3 Fixes plugin. In-game acceptance is pending. |
 | [Build Over Workers](build-over-workers/) | By Monsterfish (GPL-3.0): place buildings and walls over your own (optionally allied) workers, who step aside to a free tile instead of being removed; AI walls move people aside too. Writes no save data. |
 | [Route Search](route-search/) | Not a fix: the one owner of a unit's route search. Other modules' route policies (Smarter Pathing's assassin shortcut, Gatehouse Fixes' gate routes) run there in a fixed order, so they work together. No settings; alone it changes nothing. Its README documents the policy contract. MIT. |
-| [Full Minimap](full-minimap/) | Not a fix: shows the whole map on the minimap on every map size, with the visible-area frame, clicks and unit orders scaled to match. Off until its option is ticked. English texts only. Not part of the UCP3 Fixes plugin. In-game check of the Alt+R dot mode is pending. |
+| [Full Minimap](full-minimap/) | Not a fix: shows the whole map on the minimap on every map size, with the visible-area frame, clicks and unit orders scaled to match. On once selected. Not part of the UCP3 Fixes plugin. In-game check of the Alt+R dot mode is pending. |
 
 ## UCP3 Fixes plugin
 
@@ -78,14 +79,16 @@ module package. There may be no published releases yet.
 Place each module ZIP in `ucp/modules/<name>-<version>.zip`. Unsigned local modules require
 the launch option **Disable Security**. Plugins (UCP3 Fixes and the UCP3 family) go to
 `ucp/plugins/<name>-<version>.zip`, which the launcher unpacks, and need no signature. Select the module in Content, then use its
-settings under **AI → AIV Troop Behaviour** for troop controls, **AI → Fixes**
-for the hop farm fix, or **Bugfixes** for Fixed Engineers, Worker Delivery Fix, Gatehouse Capture Fix, Hunter Targeting Fix and Scenario Settings Fix. Changing a switch
-requires restarting the game. Every fix is off by default, so selecting a module
-alone keeps the game's behaviour until you switch its fix on; the AIV module's
-additional troop controls are opt-in too. The modules are not selected by default.
+settings under **AI → AIV Troop Behaviour** for troop controls or **Bugfixes** for
+Fixed Engineers. Hop Farm Counting, Worker Delivery, Gatehouse Capture, Hunter
+Targeting, Scenario Settings and Full Minimap each have one switch, in a section
+named after the module; it is on once the module is selected. Changing a switch
+requires restarting the game. Fixed Engineers' fixes and the AIV module's troop
+controls are off until switched on. The modules are not selected by default.
 
 Each module uses `core` and therefore has type `module`, not `plugin`. Their
-`UCP2Switch` controls follow the established AI or Bugfixes categories.
+`UCP2Switch` controls follow the established AI or Bugfixes categories, except
+the one-switch modules, whose switch heads their own section.
 The fixes remain independently selectable. The AIV module's additional behaviour
 controls are opt-in and require aicloader, but no AI-swapping module. See its
 README for the Customizations defaults, AIC precedence and release limitations.

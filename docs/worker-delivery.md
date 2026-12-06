@@ -12,8 +12,8 @@ the native repair/removal path.
 Stockpiles already bypass this particular keep-region check in the original
 game, so this module does not change their delivery logic.
 
-The **Granary and armory delivery** switch is under **Bugfixes** and is off by
-default. Restart the game after changing it. The package provides option text and descriptions in
+The **Granary and armory delivery** switch heads the module's own Customizations
+section and is on once the module is selected. Restart the game after changing it. The package provides option text and descriptions in
 all nine currently supported UCP frontend languages. It adds no saved state or
 map-format section.
 
@@ -86,3 +86,4 @@ editor check has not yet been run.
 - **0.2.0:** Starts next to UCP2 Legacy's "Disable demolishing of inaccessible
   buildings" (0.1.2 stopped the game at startup there). The fix is off by default;
   after updating, switch it on in Customizations unless you saved it on.
+- **0.2.2:** The switch is on by default and heads the module's own section.

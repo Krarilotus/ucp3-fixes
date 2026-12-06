@@ -1,5 +1,4 @@
-bugfixes: Hibajavítások
+title: Vadászcélzás javítása
 hunter_targeting: A vadászok közelebb lépnek a szarvashoz, ha blokkolt a lövés
 hunter_targeting_descr: A vadászok közeli szarvast választanak, és közelebb mennek a tiszta lövéshez.
 tags.bugfixes: Hibajavítások
-cat_unit_orders: Egységparancsok és célpontok

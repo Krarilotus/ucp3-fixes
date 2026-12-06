@@ -1,5 +1,4 @@
-bugfixes: Bugfixes
-living_gatehouse_occupants: "Only living troops count for gatehouse control"
-living_gatehouse_occupants_descr: "Fallen troops stop counting toward who captures or holds a gatehouse."
+title: Gatehouse Capture Fix
+living_gatehouse_occupants: "Correct gatehouse control"
+living_gatehouse_occupants_descr: "Fallen troops no longer count, and a lord counts for its own player."
 tags.bugfixes: Bug fixes
-cat_gates_capture: Gates and capture

@@ -3,7 +3,7 @@
 Bekapcsolja a Stronghold Crusader és a Crusader Extreme 1.41 ellenőrzött hibajavításait:
 
 - a munkások elérik a megközelíthető magtárakat és fegyvertárakat akkor is, ha a vártoronytól vezető út el van zárva;
-- az elesett katonák többé nem foglalják el és nem védik a kapukat;
+- az elesett katonák többé nem foglalják el és nem védik a kapukat, az úr pedig a saját játékosának foglalja el a kaput;
 - a vadászok a közeli szarvasokat célozzák meg, és közelebb mennek, ha a lövés akadályba ütközik;
 - az ostromgépek legénységének eltávolítása megfelelően működik, a katapultok és hajítógépek pedig megállnak, ha egység megtámadására kapnak parancsot;
 - az MI komlófarmjai beleszámítanak az MI farmkorlátjába;

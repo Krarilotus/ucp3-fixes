@@ -3,7 +3,7 @@
 Aktiviert geprüfte Fehlerkorrekturen für Stronghold Crusader und Crusader Extreme 1.41:
 
 - Arbeiter beliefern erreichbare Kornspeicher und Waffenkammern, auch wenn der Weg vom Bergfried blockiert ist;
-- gefallene Truppen erobern oder verteidigen keine Torhäuser mehr;
+- gefallene Truppen erobern oder verteidigen keine Torhäuser mehr, und ein Lord nimmt ein Torhaus für seinen eigenen Spieler ein;
 - Jäger wählen nahe Hirsche und gehen bei versperrter Schussbahn näher heran;
 - Belagerungsbesatzungen werden korrekt entfernt, und Katapulte sowie Triboke halten an, wenn sie eine Einheit angreifen sollen;
 - Hopfenfarmen der KI zählen beim Farmlimit der KI mit;

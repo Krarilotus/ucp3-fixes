@@ -6,7 +6,8 @@ native path and try shooting again from a closer position. The hunter stops
 approaching if the path ends or it gets within three tiles without a clear shot.
 No new pathfinder, target list or saved state is introduced.
 
-The **Bugfixes → Hunter targeting** switch is off by default and needs a restart
+The **Hunters approach deer when a shot is blocked** switch heads the module's own
+Customizations section, is on once the module is selected, and needs a restart
 when changed. Maps and saves keep their original format and remain usable
 without this optional module.
 
@@ -27,3 +28,4 @@ Suggested single-player test:
 
 - **0.2.0:** The fix is off by default. After updating, switch it on in Customizations
   unless you saved it on.
+- **0.2.2:** The switch is on by default and heads the module's own section.

@@ -74,9 +74,9 @@ shifts the balance of existing AIVs; check the farm-limit values (AIV field
 
 ## Configuration and review
 
-The enable switch appears under **AI → Fixes**. It is off by default, also for
-configs without the option, so selecting the module alone keeps the original
-counting; changing it needs a restart. The fix respects the
+The switch heads the module's own Customizations section and is on once the
+module is selected. A config without the option keeps the original counting;
+changing it needs a restart. The fix respects the
 existing AIV farm limit rather than introducing a separate configurable cap.
 
 The review confirmed the comparison block at `0x40AA42` in Crusader and
@@ -90,3 +90,4 @@ recruitment collapse is made.
 
 - **0.2.0:** The fix is off by default. After updating, switch it on in Customizations
   unless you saved it on.
+- **0.2.2:** The switch is on by default and heads the module's own section.
