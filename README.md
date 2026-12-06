@@ -1,9 +1,9 @@
 # ucp3-fixes
 
 Bug fixes for Stronghold Crusader / Crusader Extreme 1.41, packaged as eight
-independently selectable UCP3 modules, plus four configuration plugins: UCP3
-Fixes, which turns the fixes on, and the UCP3 setup family (UCP3 Basics, UCP3
-Basics + Fixes, UCP3 Recommended). A module with one switch is on once selected; the
+independently selectable UCP3 modules, plus configuration plugins: UCP3
+Fixes, which turns the fixes on, the UCP3 setup family (UCP3 Basics, UCP3
+Basics + Fixes, UCP3 Recommended) and Vanilla/Recommended families for three modules. A module with one switch is on once selected; the
 switches of Fixed Engineers, AIV Troop Behaviour and Build Over Workers start off. The hop farm
 fix was created by Daniel Fleger (Samurai, Discord: D. Daniel). AIV Troop
 Behaviour builds on his original module and is mainly authored by Krarilotus. Fixed
@@ -60,6 +60,18 @@ Each choice selects its prerequisites directly. The modules that differ between 
 write no save data. A save made with one member loads and keeps playing under the
 others (tested on Crusader and Extreme 1.41). None adds snow textures or gameplay rebalancing;
 Recommended's Build Over Workers placement can be switched off.
+
+## Module families
+
+Fixed Engineers, AIV Troop Behaviour and Build Over Workers each have a family of two
+plugins, named after the module. The `-vanilla` root keeps every option off; the
+`-recommended` member (offered first) switches on:
+
+| Family | Recommended |
+| --- | --- |
+| [fixed-engineers](fixed-engineers-recommended/) | `siege_target_stop` and `crew_lifecycle` |
+| [aiv-troops-behaviour](aiv-troops-behaviour-recommended/) | `enabled` (the row 9/11/18 loading fix); the troop behaviour controls stay off |
+| [build-over-workers](build-over-workers-recommended/) | `buildings`, `walls`, `keepOnWalls` and `allies` |
 
 The [extension ownership review](docs/extension-ownership.md) maps related
 gatehouse, tunneler, stable, building, projectile, texture and AI work to its
@@ -134,5 +146,5 @@ suite with `python -m unittest discover -s tests -v` after installing
 `tests/requirements.txt`. No game binaries are distributed with the tests.
 
 [Package authorship, translated tags and family boundaries](docs/package-metadata.md)
-are documented separately. `tools/build_modules.py` also packages the four
-plugin folders.
+are documented separately. `tools/build_modules.py` also packages the plugin
+folders.

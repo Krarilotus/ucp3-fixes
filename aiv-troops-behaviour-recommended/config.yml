@@ -1,0 +1,10 @@
+meta:
+  version: 1.0.0
+config-sparse:
+  modules:
+    aiv-troops-behaviour:
+      config:
+        enabled:
+          contents:
+            suggested-value: true
+  plugins: {}

@@ -1,0 +1,13 @@
+meta:
+  version: 1.0.0
+config-sparse:
+  modules:
+    fixed-engineers:
+      config:
+        siege_target_stop:
+          contents:
+            suggested-value: true
+        crew_lifecycle:
+          contents:
+            suggested-value: true
+  plugins: {}

@@ -140,7 +140,8 @@ class SetupFamilyTests(unittest.TestCase):
         roots, members = [], []
         for path in sorted(ROOT.glob('*/definition.yml')):
             for entry in load(path).get('family', []):
-                self.assertEqual(entry['name'], FAMILY, path)
+                if entry['name'] != FAMILY:
+                    continue
                 self.assertIn(entry.get('root', False), (True, False), path)
                 members.append(path.parent.name)
                 if entry.get('root') is True:

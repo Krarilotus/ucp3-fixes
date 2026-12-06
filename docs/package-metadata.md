@@ -24,6 +24,10 @@ nine languages. Families describe alternative configurations, not independent
 fixes, tools or shared file dependencies. Improved Tunnelers, AI behavior,
 interface tools and themes stay separate.
 
+Fixed Engineers, AIV Troop Behaviour and Build Over Workers each have a
+`<module>-vanilla` root and a `<module>-recommended` member, named after the module
+they configure. The modules themselves have no `family` membership.
+
 Store PR #55 reuses the existing PR #33 discovery exporter, including verified
 cached-archive metadata. It does not change that owner's branch or publish the
 Store. Patch versions distinguish changed package manifests from older signed
