@@ -26,8 +26,8 @@ def entry():
 
 
 class WorkerDeliveryEntryTests(unittest.TestCase):
-    def test_default_off_explicit_on_and_idempotence(self):
-        for setting, expected in ((None, 0), ({}, 0), ({'reachable_delivery': True}, 1),
+    def test_default_on_explicit_off_and_idempotence(self):
+        for setting, expected in ((None, 1), ({}, 1), ({'reachable_delivery': True}, 1),
                                   ({'reachable_delivery': False}, 0)):
             with self.subTest(setting=setting):
                 lua, module = entry()

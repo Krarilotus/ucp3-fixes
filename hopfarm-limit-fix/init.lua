@@ -35,7 +35,8 @@ local AOB = "0F B7 0A 66 83 F9 1E 74 0C 66 83 F9 20 74 06 66 83 F9 21 75 11 85 F
 
 return {
   enable = function(self, config)
-    if self.applied or not config or config.enabled ~= true then
+    local on = config and config.enabled
+    if self.applied or (on ~= nil and on ~= true) then
       return
     end
     -- AOBScan raises on failure. Resolve before writing; an enabled fix that

@@ -1,6 +1,7 @@
 return {
   enable = function(self, config)
-    if self.applied or not (config and config.reachable_delivery == true) then return end
+    local on = config and config.reachable_delivery
+    if self.applied or (on ~= nil and on ~= true) then return end
     local delivery = require("delivery")
     local ok, native = pcall(delivery.resolve)
     if not ok then
