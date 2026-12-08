@@ -75,6 +75,9 @@ family of two plugins, named after the module. The `-vanilla` root keeps every o
 | [build-over-workers](build-over-workers-recommended/) | `buildings`, `walls`, `keepOnWalls` and `allies` |
 | [true-minimap-colours](true-minimap-colours-recommended/) | `colours`, `per_map`, `previews` and `high_ground_own`; speckles 50, brightness 110, height brightness 40, hill shading 100, slope shading 0; Full Minimap `dot_size` 2 |
 
+Both plugins carry their module's version and move with it when the module's version goes
+up. Plugins already ahead of a 0.x module keep their version until the module passes it.
+
 The [extension ownership review](docs/extension-ownership.md) maps related
 gatehouse, tunneler, stable, building, projectile, texture and AI work to its
 existing owner. Improved Tunnelers remains its own module. Gatehouse Fixes is its
