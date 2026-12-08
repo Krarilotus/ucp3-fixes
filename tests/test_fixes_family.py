@@ -18,11 +18,11 @@ FAMILY_FRONTEND = '>=1.0.17 <2.0.0'
 FIXES = 'ucp3-fixes'
 FIXES_DEPENDENCIES = {
     'framework': '^3.0.7', 'frontend': '^1.0.2',
-    'worker-delivery-fix': '^0.2.3', 'gatehouse-capture-fix': '^0.2.3',
-    'hunter-targeting-fix': '^0.2.3', 'fixed-engineers': '^1.0.1',
-    'hopfarm-limit-fix': '^0.2.3', 'aiv-troops-behaviour': '^1.0.1',
+    'worker-delivery-fix': '^1.0.0', 'gatehouse-capture-fix': '^1.0.0',
+    'hunter-targeting-fix': '^1.0.0', 'fixed-engineers': '^1.0.1',
+    'hopfarm-limit-fix': '^1.0.0', 'aiv-troops-behaviour': '^1.0.1',
     'interface-visual-fixes': '^1.0.1', 'audio-fixes': '^1.0.1',
-    'scenario-settings-fix': '^0.1.2',
+    'scenario-settings-fix': '^1.0.0',
 }
 # Every option URL UCP3 Fixes turns on. Single-feature modules are on by default;
 # Interface & Visual's two interface features and its Ghost Objects repair are
@@ -42,11 +42,11 @@ MEMBERS = {
         dependencies=BASICS_DEPENDENCIES),
     'ucp3-basics-fixes': dict(
         display='UCP3 Basics + Fixes', label='Basics + Fixes', root=False, tags=['modpack', 'bugfixes'],
-        suggested=None, dependencies={**BASICS_DEPENDENCIES, 'ucp3-fixes': '^0.2.0'}),
+        suggested=None, dependencies={**BASICS_DEPENDENCIES, 'ucp3-fixes': '^1.0.0'}),
     'ucp3-recommended': dict(
         display='UCP3 Recommended', label='Recommended', root=False,
         tags=['modpack', 'bugfixes', 'textures', 'interface'],
-        dependencies={**BASICS_DEPENDENCIES, 'ucp3-fixes': '^0.2.0', 'ConqueringArabia': '^1.0.3',
+        dependencies={**BASICS_DEPENDENCIES, 'ucp3-fixes': '^1.0.0', 'ConqueringArabia': '^1.0.3',
                       'build-over-workers': '^1.1.0', 'interface-visual-fixes': '^1.0.1'},
         # Build Over Workers with every switch on, and the two interface features.
         suggested={'interface-visual-fixes.lobby-map-descriptions', 'interface-visual-fixes.lobby-load',
@@ -116,7 +116,7 @@ class FixesPluginTests(unittest.TestCase):
     def test_plugin_depends_on_the_neutral_fix_modules(self):
         fixes = definition(FIXES)
         self.assertEqual((fixes['type'], fixes['version'], fixes['display-name']),
-                         ('plugin', '0.2.6', 'UCP3 Fixes'))
+                         ('plugin', '1.0.0', 'UCP3 Fixes'))
         self.assertNotIn('family', fixes)
         self.assertEqual(fixes['dependencies'], FIXES_DEPENDENCIES)
         self.assertNotIn('smarter-gatehouses', fixes['dependencies'])
