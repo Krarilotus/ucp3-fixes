@@ -1,7 +1,7 @@
 name: ucp3-fixes
 display-name: UCP3 Fixes
 author: UCP contributors
-version: 0.2.5
+version: 0.2.6
 type: plugin
 game:
 - SHC==1.41
@@ -16,9 +16,9 @@ dependencies:
   worker-delivery-fix: ^0.2.3
   gatehouse-capture-fix: ^0.2.3
   hunter-targeting-fix: ^0.2.3
-  fixed-engineers: ^0.3.1
+  fixed-engineers: ^1.0.1
   hopfarm-limit-fix: ^0.2.3
-  aiv-troops-behaviour: ^0.3.3
-  interface-visual-fixes: ^0.2.0
-  audio-fixes: ^0.2.0
+  aiv-troops-behaviour: ^1.0.1
+  interface-visual-fixes: ^1.0.1
+  audio-fixes: ^1.0.1
   scenario-settings-fix: ^0.1.2
