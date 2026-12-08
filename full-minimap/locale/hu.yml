@@ -3,3 +3,5 @@ enabled_tooltip: "Minden térképméretnél az egész térképet a minitérképr
 tags.qol: "Kényelmi funkciók"
 qol: "Kényelmi funkciók"
 cat_display_camera: Megjelenítés és kamera
+dot_size: "Egységpontok mérete (pixel)"
+dot_size_tooltip: "Minden egységet ennyi pixeles négyzetként rajzol a minitérképre. 1 = a játék mérete."

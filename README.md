@@ -3,7 +3,7 @@
 Bug fixes for Stronghold Crusader / Crusader Extreme 1.41, packaged as eight
 independently selectable UCP3 modules, plus configuration plugins: UCP3
 Fixes, which turns the fixes on, the UCP3 setup family (UCP3 Basics, UCP3
-Basics + Fixes, UCP3 Recommended) and Vanilla/Recommended families for three modules. A module with one switch is on once selected; the
+Basics + Fixes, UCP3 Recommended) and Vanilla/Recommended families for four modules. A module with one switch is on once selected; the
 switches of Fixed Engineers, AIV Troop Behaviour and Build Over Workers start off. The hop farm
 fix was created by Daniel Fleger (Samurai, Discord: D. Daniel). AIV Troop
 Behaviour builds on his original module and is mainly authored by Krarilotus. Fixed
@@ -30,7 +30,8 @@ to Improved Tunnelers and starting troops to AI Swapper.
 | [Scenario Settings Fix](docs/scenario-settings.md) | Keeps the troops, weapons and goods a map forbids in the scenario editor forbidden in skirmish, multiplayer, trail and Play a Map games. Not part of the UCP3 Fixes plugin. In-game acceptance is pending. |
 | [Build Over Workers](build-over-workers/) | By Monsterfish (GPL-3.0): place buildings and walls over your own (optionally allied) workers, who step aside to a free tile instead of being removed; AI walls move people aside too. Writes no save data. |
 | [Route Search](route-search/) | Not a fix: the one owner of a unit's route search. Other modules' route policies (Smarter Pathing's assassin shortcut, Gatehouse Fixes' gate routes) run there in a fixed order, so they work together. No settings; alone it changes nothing. Its README documents the policy contract. MIT. |
-| [Full Minimap](full-minimap/) | Not a fix: shows the whole map on the minimap on every map size, with the visible-area frame, clicks and unit orders scaled to match. On once selected. Not part of the UCP3 Fixes plugin. In-game check of the Alt+R dot mode is pending. |
+| [Full Minimap](full-minimap/) | Not a fix: shows the whole map on the minimap on every map size, with the visible-area frame, clicks and unit orders scaled to match. On once selected. Not part of the UCP3 Fixes plugin. Its unit dot size option (1 = the game's size) also enlarges units on the game's own minimap. In-game check of the Alt+R dot mode is pending. |
+| [True Minimap Colours](true-minimap-colours/) | Not a fix: by Monsterfish. Paints the minimap ground and map previews in the colours of the loaded ground pictures, texture packs included, with optional height brightness and hill shading. Every option starts at the game's look. Not part of the UCP3 Fixes plugin. In-game acceptance is pending. |
 
 ## UCP3 Fixes plugin
 
@@ -63,8 +64,8 @@ Recommended's Build Over Workers placement can be switched off.
 
 ## Module families
 
-Fixed Engineers, AIV Troop Behaviour and Build Over Workers each have a family of two
-plugins, named after the module. The `-vanilla` root keeps every option off; the
+Fixed Engineers, AIV Troop Behaviour, Build Over Workers and True Minimap Colours each have a
+family of two plugins, named after the module. The `-vanilla` root keeps every option off; the
 `-recommended` member (offered first) switches on:
 
 | Family | Recommended |
@@ -72,6 +73,10 @@ plugins, named after the module. The `-vanilla` root keeps every option off; the
 | [fixed-engineers](fixed-engineers-recommended/) | `siege_target_stop` and `crew_lifecycle` |
 | [aiv-troops-behaviour](aiv-troops-behaviour-recommended/) | `enabled` (the row 9/11/18 loading fix); the troop behaviour controls stay off |
 | [build-over-workers](build-over-workers-recommended/) | `buildings`, `walls`, `keepOnWalls` and `allies` |
+| [true-minimap-colours](true-minimap-colours-recommended/) | `colours`, `per_map`, `previews` and `high_ground_own`; speckles 50, brightness 110, height brightness 40, hill shading 100, slope shading 0; Full Minimap `dot_size` 2 |
+
+Both plugins carry their module's version and move with it when the module's version goes
+up. Plugins already ahead of a 0.x module keep their version until the module passes it.
 
 The [extension ownership review](docs/extension-ownership.md) maps related
 gatehouse, tunneler, stable, building, projectile, texture and AI work to its

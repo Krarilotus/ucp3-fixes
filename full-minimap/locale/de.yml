@@ -3,3 +3,5 @@ enabled_tooltip: "Skaliert die ganze Karte auf jeder Kartengröße auf die Minik
 tags.qol: "Komfort"
 qol: "Komfort"
 cat_display_camera: Anzeige und Kamera
+dot_size: "Größe der Einheitenpunkte (Pixel)"
+dot_size_tooltip: "Zeichnet jede Einheit auf der Minikarte als Quadrat aus so vielen Pixeln. 1 = Größe im Spiel."

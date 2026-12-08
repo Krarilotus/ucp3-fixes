@@ -1,0 +1,39 @@
+meta:
+  version: 1.0.0
+config-sparse:
+  modules:
+    true-minimap-colours:
+      config:
+        colours:
+          contents:
+            suggested-value: true
+        per_map:
+          contents:
+            suggested-value: true
+        previews:
+          contents:
+            suggested-value: true
+        speckles:
+          contents:
+            suggested-value: 50
+        high_ground_own:
+          contents:
+            suggested-value: true
+        brightness:
+          contents:
+            suggested-value: 110
+        height_brightness:
+          contents:
+            suggested-value: 40
+        hill_shading:
+          contents:
+            suggested-value: 100
+        slope_shading:
+          contents:
+            suggested-value: 0
+    full-minimap:
+      config:
+        dot_size:
+          contents:
+            suggested-value: 2
+  plugins: {}

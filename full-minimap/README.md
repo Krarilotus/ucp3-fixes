@@ -8,4 +8,6 @@ Scales the entire map to fit the interactive minimap (`126x126` in-game and `128
 - the white visible-area viewport frame;
 - click/drag camera scrolling and the move target of a minimap left-click with troops selected (as in vanilla, a right-click then pans the camera).
 
+The `dot_size` option (1 to 5, default 1 = the game's size) draws every unit on both live minimaps as a square of that many pixels, with or without the full-map scaling, clipped to the minimap box.
+
 Editor preview and map/save thumbnail rendering are left untouched. See [docs/full-minimap.md](../docs/full-minimap.md) for binary analysis details.
