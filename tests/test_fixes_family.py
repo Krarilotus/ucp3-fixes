@@ -22,7 +22,7 @@ FIXES_DEPENDENCIES = {
     'hunter-targeting-fix': '^1.0.0', 'fixed-engineers': '^1.0.1',
     'hopfarm-limit-fix': '^1.0.0', 'aiv-troops-behaviour': '^1.0.1',
     'interface-visual-fixes': '^1.0.1', 'audio-fixes': '^1.0.1',
-    'scenario-settings-fix': '^1.0.0',
+    'scenario-settings-fix': '^1.0.1',
 }
 # Every option URL UCP3 Fixes turns on. Single-feature modules are on by default;
 # Interface & Visual's two interface features and its Ghost Objects repair are
@@ -116,7 +116,7 @@ class FixesPluginTests(unittest.TestCase):
     def test_plugin_depends_on_the_neutral_fix_modules(self):
         fixes = definition(FIXES)
         self.assertEqual((fixes['type'], fixes['version'], fixes['display-name']),
-                         ('plugin', '1.0.0', 'UCP3 Fixes'))
+                         ('plugin', '1.0.1', 'UCP3 Fixes'))
         self.assertNotIn('family', fixes)
         self.assertEqual(fixes['dependencies'], FIXES_DEPENDENCIES)
         self.assertNotIn('smarter-gatehouses', fixes['dependencies'])

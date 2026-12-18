@@ -1,7 +1,7 @@
 name: ucp3-fixes
 display-name: UCP3 Fixes
 author: UCP contributors
-version: 1.0.0
+version: 1.0.1
 type: plugin
 game:
 - SHC==1.41
@@ -9,7 +9,7 @@ game:
 tags:
 - bugfixes
 meta:
-  version: 1.0.0
+  version: 1.0.1
 dependencies:
   framework: ^3.0.7
   frontend: ^1.0.2
@@ -21,4 +21,4 @@ dependencies:
   aiv-troops-behaviour: ^1.0.1
   interface-visual-fixes: ^1.0.1
   audio-fixes: ^1.0.1
-  scenario-settings-fix: ^1.0.0
+  scenario-settings-fix: ^1.0.1
