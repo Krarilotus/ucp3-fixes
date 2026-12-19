@@ -3,3 +3,5 @@ enabled_tooltip: "Ajusta todo el mapa al minimapa en cualquier tamaño de mapa, 
 tags.qol: "Comodidad de juego"
 qol: "Comodidad de juego"
 cat_display_camera: Pantalla y cámara
+dot_size: "Tamaño de los puntos de unidad (píxeles)"
+dot_size_tooltip: "Dibuja cada unidad en el minimapa como un cuadrado de tantos píxeles. 1 = tamaño del juego."

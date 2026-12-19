@@ -1,7 +1,7 @@
 name: ucp3-basics
 display-name: UCP3 Basics
 author: UCP contributors
-version: 1.0.1
+version: 1.0.2
 type: plugin
 game:
 - SHC==1.41

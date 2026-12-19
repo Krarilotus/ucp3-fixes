@@ -15,7 +15,8 @@ local NAME = "scenario-settings-fix"
 -- Its end: "cmp [level], 2 / jg / mov [flour], ebx", then the needed-goods flags.
 local SKIRMISH_END = "83 3D ? ? ? ? 02 7F 06 89 1D ? ? ? ? 89 35 ? ? ? ? 89 35 ? ? ? ? 89 35 ? ? ? ? 89 35"
 -- Its recruitable troops, euro and mercenary interleaved: "mov [euro], eax / mov [merc], eax"...
-local SKIRMISH_UNITS = "A3 ? ? ? ? A3 ? ? ? ? A3 ? ? ? ? A3 ? ? ? ? A3 ? ? ? ? A3 ? ? ? ? A3 ? ? ? ? "
+-- The scan starts at the first mercenary, after the euro store Custom Skirmish Trails detours.
+local SKIRMISH_UNITS = "A3 ? ? ? ? A3 ? ? ? ? A3 ? ? ? ? A3 ? ? ? ? A3 ? ? ? ? A3 ? ? ? ? "
   .. "A3 ? ? ? ? A3 ? ? ? ? A3 ? ? ? ? A3 ? ? ? ? A3 ? ? ? ? A3 ? ? ? ? A3 ? ? ? ? 89 44 24 10"
 -- Play a Map's prologue (cdecl, one int: 0 starts a campaign mission).
 local LAUNCHER = "81 EC E8 07 00 00 A1 ? ? ? ? 33 C4 89 84 24 E4 07 00 00 53 55 56 8B 35 ? ? ? ? 57 BF 01 00 00 00 6A 04 B9"
@@ -165,7 +166,7 @@ local function prepare()
   local hooks = {
     { site = skirmish, size = SKIRMISH_SIZE, script = SKIRMISH, data = SKIRMISH_DATA, values = {
       EURO_SAVE = map + EURO_SAVE, MERC_SAVE = map + MERC_SAVE, WEAPON_SAVE = map + WEAPON_SAVE,
-      EURO = core.readInteger(units + 1), MERC = core.readInteger(units + 6),
+      EURO = core.readInteger(units + 6) - 4, MERC = core.readInteger(units + 1),
       NOW1 = now[1], NOW2 = now[2], NOW3 = now[3], NOW4 = now[4], NOW5 = now[5], NOW6 = now[6],
       GOODS_SAVE = map + core.readInteger(trade + 6), GOODS = core.readInteger(trade + 109),
     } },

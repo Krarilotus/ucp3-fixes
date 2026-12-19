@@ -1,7 +1,7 @@
 name: fixed-engineers-vanilla
 display-name: Fixed Engineers Vanilla
 author: UCP contributors
-version: 1.0.0
+version: 1.0.1
 type: plugin
 game:
 - SHC==1.41
@@ -17,4 +17,4 @@ meta:
 dependencies:
   framework: ^3.0.8
   frontend: '>=1.0.17 <2.0.0'
-  fixed-engineers: ^0.3.1
+  fixed-engineers: ^1.0.1

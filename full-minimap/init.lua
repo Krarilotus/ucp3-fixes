@@ -9,14 +9,21 @@
 -- ViewportRenderState::setViewportBasedOnMapSize, and convertMinimapClickToTileXY's
 -- orientation/tile-matrix lookup. Editor preview (param_10 == -1) and map/save
 -- thumbnail rendering (param_10 == 1) remain untouched.
+--
+-- Unit dots: with dot_size above 1, every unit pixel on the two live minimaps, scaled or
+-- not, becomes a square of that many pixels.
 
 local SCROLL_AOB = "A1 ? ? ? ? 2B 41 28 56 99 F7 79 20 8B 35 ? ? ? ? 2B 71 2C 57 8B F8 0F AF 79 30 A1 ? ? ? ? 83 C0 FB 99 2B C2 D1 F8 2B F8 03 79 14 8B C6 99 C1 E7 05 89 3D ? ? ? ? F7 79 24 5F 8B F0 0F AF 71 30 A1 ? ? ? ? 99 2B C2 D1 F8 2B F0 03 71 10 B9 ? ? ? ? 03 F6 03 F6 03 F6 89 35 ? ? ? ? 5E E9 ? ? ? ?"
 local CLICK_TILE_AOB = "83 79 3C 00 0F 84 B6 00 00 00 A1 ? ? ? ? 2B 41 28 53 0F AF 41 30 99 F7 79 20 8B 51 14 8B 5C 24 08 56 8B 35 ? ? ? ? 2B 71 2C 57 33 FF 8D 44 10 06 C1 E0 05 89 03 8B 41 30 0F AF C6 99 F7 79 24 8B 74 24 14 03 41 10 03 C0 03 C0 03 C0 89 06"
 local MAPSIZE_AOB = "A1 ? ? ? ? 3B C1 89 7D BC 8D 7E 44 89 75 A8 89 4D F0 C7 45 F8 08 00 00 00 89 55 EC 89 7D AC 89 4D B8 89 4D E0 89 45 E4 75 07 C7"
 local DRAW_SETUP_AOB = "89 4E 10 89 7E 14 03 45 08 89 45 F4 8B 45 20 2B C1 0F AF 45 28 99 F7 FB 03 45 0C 89 45 20 8B C1 99 2B C2 8B C8 A1 ? ? ? ? 89 45 B0 83 C0 01"
 local DRAW_BLIT_AOB = "8B 3D ? ? ? ? 8B 45 08 03 C0 03 F8 8B 45 0C 8B 15 ? ? ? ? F7 E2 03 F8 8B 75 AC 8B 45 1C 2B 45 B8 03 C0 03 F0 8B 45 C8 2B 45 E0 BA 90 01 00 00 F7 E2 03 F0 8B 55 BC 8B 4D EC BB 00 00 00 00 66 8B 04 1E 66 89 04 1F 83 C3 02 49 75 F2 81 C6 90 01 00 00 03 3D ? ? ? ? 4A 75 DB"
-local DRAW_UNIT_NORMAL_AOB = "9F E9 7E 00 00 00 83 E0 01 3B 45 24 7D 76 8B 5D 24 8B 55 E0 2B D8 83 EB 01 D1 EB 8D 34 02 83 C3 01 85 F6 7C 57 8B 45 10 0F AF 45 24 3B F0 7D 4C 8B C6 99 F7 7D FC"
-local DRAW_UNIT_ALTR_AOB = "96 E9 7E 00 00 00 83 E0 01 3B 45 24 7D 7C 8B 5D 24 8B 55 E0 2B D8 83 EB 01 D1 EB 8D 34 02 83 C3 01 85 F6 7C 57 8B 45 10 0F AF 45 24 3B F0 7D 4C 8B C6 99 F7 7D FC"
+-- The end of the oneOrTwo == 1 unit loop (its pixel at +0x0A) and the oneOrTwo == 2 unit loop
+-- (from +0x30, its pixel at +0x97).
+local DRAW_UNIT_TAIL = " E9 7E 00 00 00 83 E0 01 3B 45 24 7D ? 8B 5D 24 8B 55 E0 2B D8 83 EB 01 D1 EB 8D 34 02 83 C3 01 85 F6 7C 57 8B 45 10 0F AF 45 24 3B F0 7D 4C 8B C6 99 F7 7D FC 33 C9 03 45 08 39 4D 28 89 45 D4 7E 39 8B 55 D0 8D 04 0A 99 F7 7D FC 03 45 0C 89 45 C8 8B 3D ? ? ? ? 8B 45 D4 03 C0 03 F8 8B 45 C8 8B 15 ? ? ? ? F7 E2 03 F8 66 8B 45 14 66 89 07"
+local DRAW_UNIT_HEAD = "8B 15 ? ? ? ? F7 E2 03 F8 66 8B 45 14 66 89 07 83 C1 01 3B CB 89 4D D8 7C CF 8B 7D 24 8B 55 08 83 C6 01 3B F7 89 75 D4 7C "
+local DRAW_UNIT_NORMAL_AOB = DRAW_UNIT_HEAD .. "9F" .. DRAW_UNIT_TAIL
+local DRAW_UNIT_ALTR_AOB = DRAW_UNIT_HEAD .. "96" .. DRAW_UNIT_TAIL
 
 local DRAW_SETUP_ASM = [[
 mov dword [STATE], 0
@@ -292,13 +299,96 @@ imul eax, [ebp - 0x14]
 cdq
 idiv dword [STATE + 12]
 add eax, [ebp + 0x08]
-mov di, [ebp + 0x14]
-mov [ecx + eax * 2], di
+UNIT_PIXEL
 du_next:
 add esi, 2
 dec ebx
 jnz du_loop
 jmp SKIP_PLOT
+]]
+
+local PLOT_PIXEL = [[
+mov di, [ebp + 0x14]
+mov [ecx + eax * 2], di
+]]
+
+local PLOT_DOT = [[
+lea edi, [ecx + eax * 2]
+call DOT
+]]
+
+-- A unit pixel at edi on the surface. On the live minimaps (flags & 2) it is drawn as a
+-- DOT_SIZE square clipped to the minimap box (MinimapViewState +0x28/+0x2C x/y, +0x18/+0x1C
+-- width/height). [ebp - 0x54] holds MinimapViewState + 0x44 for the whole of drawMinimap.
+-- Changes eax only.
+local DOT_ASM = [[
+test byte [ebp + 0x18], 2
+jz dot_pixel
+pushad
+mov eax, edi
+sub eax, [SURFACE_PTR]
+xor edx, edx
+div dword [SURFACE_PITCH]
+shr edx, 1
+mov esi, [ebp - 0x54]
+sub esi, 0x44
+movzx ebp, word [ebp + 0x14]
+sub edx, DOT_BACK
+mov ecx, edx
+add edx, DOT_SIZE - 1
+mov ebx, [esi + 0x28]
+cmp ecx, ebx
+jge dot_x0
+mov ecx, ebx
+dot_x0:
+add ebx, [esi + 0x18]
+dec ebx
+cmp edx, ebx
+jle dot_x1
+mov edx, ebx
+dot_x1:
+cmp ecx, edx
+jg dot_done
+sub eax, DOT_BACK
+lea ebx, [eax + DOT_SIZE - 1]
+mov edi, [esi + 0x2C]
+cmp eax, edi
+jge dot_y0
+mov eax, edi
+dot_y0:
+add edi, [esi + 0x1C]
+dec edi
+cmp ebx, edi
+jle dot_y1
+mov ebx, edi
+dot_y1:
+sub edx, ecx
+inc edx
+push edx
+push ecx
+dot_row:
+cmp eax, ebx
+jg dot_rows_done
+push eax
+mul dword [SURFACE_PITCH]
+add eax, [SURFACE_PTR]
+mov edi, [esp + 4]
+lea edi, [eax + edi * 2]
+mov ecx, [esp + 8]
+mov eax, ebp
+cld
+rep stosw
+pop eax
+inc eax
+jmp dot_row
+dot_rows_done:
+add esp, 8
+dot_done:
+popad
+dot_pixel:
+mov ax, [ebp + 0x14]
+mov [edi], ax
+ret
 ]]
 
 local SCROLL_CLICK_ASM = [[
@@ -500,8 +590,11 @@ end
 local M = {}
 
 function M:enable(config)
-  local on = config and config.enabled
-  if on ~= nil and on ~= true then
+  config = config or {}
+  local scaled = config.enabled == nil or config.enabled == true
+  local dotSize = math.floor(tonumber(config.dot_size) or 1)
+  dotSize = math.max(1, math.min(5, dotSize))
+  if not scaled and dotSize == 1 then
     return
   end
 
@@ -541,15 +634,35 @@ function M:enable(config)
   local blitSite = drawBlitAddr
   local blitResumeVanilla = drawBlitAddr + 0x06
   local blitSkip = drawBlitAddr + 0x5E
-  local unitNormalSite = drawUnitNormalAddr + 0x06
-  local unitNormalResume = drawUnitNormalAddr + 0x0C
-  local unitNormalSkip = drawUnitNormalAddr + 0x84
-  local unitAltRSite = drawUnitAltRAddr + 0x06
-  local unitAltRResume = drawUnitAltRAddr + 0x0C
-  local unitAltRSkip = drawUnitAltRAddr + 0x84
+  local unitNormalSite = drawUnitNormalAddr + 0x30
+  local unitNormalResume = drawUnitNormalAddr + 0x36
+  local unitNormalSkip = drawUnitNormalAddr + 0xAE
+  local unitAltRSite = drawUnitAltRAddr + 0x30
+  local unitAltRResume = drawUnitAltRAddr + 0x36
+  local unitAltRSkip = drawUnitAltRAddr + 0xAE
   local clickTileSite = clickTileAddr + 0x0A
   local clickTileResume = clickTileAddr + 0x51
   local clickTileInvalid = readRelTarget(clickTileAddr + 0x0A, clickTileAddr + 0x06)
+
+  local plot, dot = PLOT_PIXEL, 0
+  if dotSize > 1 then
+    dot = core.allocateAssembly(DOT_ASM, {
+      SURFACE_PTR = surfacePtr,
+      SURFACE_PITCH = surfacePitch,
+      DOT_SIZE = dotSize,
+      DOT_BACK = (dotSize - 1) // 2,
+    })
+    for _, site in ipairs({ drawUnitNormalAddr + 0x0A, drawUnitNormalAddr + 0x97,
+                            drawUnitAltRAddr + 0x0A, drawUnitAltRAddr + 0x97 }) do
+      core.writeCode(site, { core.callTo(dot), 0x90, 0x90 })
+    end
+    plot = PLOT_DOT
+  end
+  if not scaled then
+    log(INFO, "full-minimap: unit dots " .. dotSize .. " pixels")
+    return
+  end
+  local drawUnitAsm = (DRAW_UNIT_ASM:gsub("UNIT_PIXEL", plot))
 
   local state = core.allocate(16, true)
 
@@ -570,18 +683,20 @@ function M:enable(config)
     SKIP_BLIT = blitSkip,
   })
 
-  local unitNormalStub = core.allocateAssembly(DRAW_UNIT_ASM, {
+  local unitNormalStub = core.allocateAssembly(drawUnitAsm, {
     STATE = state,
     SURFACE_PTR = surfacePtr,
     SURFACE_PITCH = surfacePitch,
+    DOT = dot,
     RESUME_VANILLA = unitNormalResume,
     SKIP_PLOT = unitNormalSkip,
   })
 
-  local unitAltRStub = core.allocateAssembly(DRAW_UNIT_ASM, {
+  local unitAltRStub = core.allocateAssembly(drawUnitAsm, {
     STATE = state,
     SURFACE_PTR = surfacePtr,
     SURFACE_PITCH = surfacePitch,
+    DOT = dot,
     RESUME_VANILLA = unitAltRResume,
     SKIP_PLOT = unitAltRSkip,
   })

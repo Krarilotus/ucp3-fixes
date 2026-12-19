@@ -1,7 +1,7 @@
 name: scenario-settings-fix
 display-name: Scenario Settings Fix
 author: UCP contributors
-version: 0.1.2
+version: 1.0.1
 type: module
 game:
 - SHC==1.41
@@ -9,7 +9,7 @@ game:
 tags:
 - bugfixes
 meta:
-  version: 1.0.0
+  version: 1.0.1
 dependencies:
   framework: ^3.0.7
   frontend: ^1.0.0

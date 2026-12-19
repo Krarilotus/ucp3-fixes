@@ -3,3 +3,5 @@ enabled_tooltip: "Met toute la carte à l'échelle de la minicarte, quelle que s
 tags.qol: "Qualité de vie"
 qol: "Qualité de vie"
 cat_display_camera: Affichage et caméra
+dot_size: "Taille des points d'unité (pixels)"
+dot_size_tooltip: "Dessine chaque unité sur la minicarte comme un carré de ce nombre de pixels. 1 = taille du jeu."

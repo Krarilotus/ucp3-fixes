@@ -3,3 +3,5 @@ enabled_tooltip: "Kaydırılan yakınlaştırılmış bir pencere yerine, her ha
 tags.qol: "Kullanım kolaylığı"
 qol: "Kullanım kolaylığı"
 cat_display_camera: Görüntü ve kamera
+dot_size: "Birlik noktası boyutu (piksel)"
+dot_size_tooltip: "Mini haritada her birliği bu kadar piksellik bir kare olarak çizer. 1 = oyundaki boyut."

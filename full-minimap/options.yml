@@ -10,5 +10,19 @@ options:
   category:
   - '{{qol}}'
   - '{{cat_display_camera}}'
+- url: full-minimap.dot_size
+  name: full-minimap-dot-size
+  display: Slider
+  contents:
+    type: number
+    value: 1
+    min: 1
+    max: 5
+    step: 1
+  text: '{{dot_size}}'
+  tooltip: '{{dot_size_tooltip}}'
+  category:
+  - '{{qol}}'
+  - '{{cat_display_camera}}'
 meta:
   version: 1.0.0

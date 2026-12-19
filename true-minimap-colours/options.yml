@@ -1,0 +1,112 @@
+options:
+- url: true-minimap-colours.colours
+  name: true-minimap-colours-colours
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: false
+  header: '{{colours}}'
+  text: '{{colours_tooltip}}'
+  category:
+  - '{{qol}}'
+  - '{{cat_display_camera}}'
+  children:
+  - url: true-minimap-colours.per_map
+    name: true-minimap-colours-per-map
+    display: UCP2Switch
+    contents:
+      type: boolean
+      value: false
+    header: '{{per_map}}'
+    text: '{{per_map_tooltip}}'
+  - url: true-minimap-colours.previews
+    name: true-minimap-colours-previews
+    display: UCP2Switch
+    contents:
+      type: boolean
+      value: false
+    header: '{{previews}}'
+    text: '{{previews_tooltip}}'
+- url: true-minimap-colours.speckles
+  name: true-minimap-colours-speckles
+  display: Slider
+  contents:
+    type: number
+    value: 100
+    min: 0
+    max: 100
+    step: 10
+  text: '{{speckles}}'
+  tooltip: '{{speckles_tooltip}}'
+  category:
+  - '{{qol}}'
+  - '{{cat_display_camera}}'
+- url: true-minimap-colours.high_ground_own
+  name: true-minimap-colours-high-ground-own
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: false
+  header: '{{high_ground_own}}'
+  text: '{{high_ground_own_tooltip}}'
+  category:
+  - '{{qol}}'
+  - '{{cat_display_camera}}'
+- url: true-minimap-colours.brightness
+  name: true-minimap-colours-brightness
+  display: Slider
+  contents:
+    type: number
+    value: 100
+    min: 50
+    max: 200
+    step: 5
+  text: '{{brightness}}'
+  tooltip: '{{brightness_tooltip}}'
+  category:
+  - '{{qol}}'
+  - '{{cat_display_camera}}'
+- url: true-minimap-colours.height_brightness
+  name: true-minimap-colours-height-brightness
+  display: Slider
+  contents:
+    type: number
+    value: 0
+    min: 0
+    max: 150
+    step: 5
+  text: '{{height_brightness}}'
+  tooltip: '{{height_brightness_tooltip}}'
+  category:
+  - '{{qol}}'
+  - '{{cat_display_camera}}'
+- url: true-minimap-colours.hill_shading
+  name: true-minimap-colours-hill-shading
+  display: Slider
+  contents:
+    type: number
+    value: 0
+    min: 0
+    max: 300
+    step: 10
+  text: '{{hill_shading}}'
+  tooltip: '{{hill_shading_tooltip}}'
+  category:
+  - '{{qol}}'
+  - '{{cat_display_camera}}'
+- url: true-minimap-colours.slope_shading
+  name: true-minimap-colours-slope-shading
+  display: Slider
+  contents:
+    type: number
+    value: 100
+    min: 0
+    max: 100
+    step: 10
+  text: '{{slope_shading}}'
+  tooltip: '{{slope_shading_tooltip}}'
+  category:
+  - '{{qol}}'
+  - '{{cat_display_camera}}'
+meta:
+  version: 1.0.0

@@ -1,7 +1,7 @@
 name: fixed-engineers
 display-name: Fixed Engineers
 author: UCP contributors
-version: 0.3.1
+version: 1.0.1
 type: module
 game:
 - SHC==1.41

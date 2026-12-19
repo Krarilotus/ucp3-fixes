@@ -3,3 +3,5 @@ enabled_tooltip: "在任何地图尺寸下都把整张地图缩放进小地图�
 tags.qol: "便利性改进"
 qol: "便利性改进"
 cat_display_camera: 显示与镜头
+dot_size: "单位点大小（像素）"
+dot_size_tooltip: "在小地图上把每个单位画成这么多像素的方块。1 = 游戏原本大小。"
