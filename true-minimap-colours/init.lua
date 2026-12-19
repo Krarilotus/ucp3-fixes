@@ -220,10 +220,10 @@ local function scale565(w, factor)
 end
 
 -- What generateMinimapImage stores for a screen colour: the low bit(s) of each channel dropped
--- (mask 0xF79E in 555, 0xFBDE in 565), a 565 colour then turned into 555.
-local function stored555(w) return w & 0x779E end
+-- (mask 0xFBDE in 555, 0xF79E in 565), a 565 colour then turned into 555.
+local function stored555(w) return w & 0x7BDE end
 local function stored565(w)
-  w = w & 0xFBDE
+  w = w & 0xF79E
   return ((w >> 1) & 0x7FE0) | (w & 0x1F)
 end
 
