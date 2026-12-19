@@ -73,7 +73,7 @@ family of two plugins, named after the module. The `-vanilla` root keeps every o
 | [fixed-engineers](fixed-engineers-recommended/) | `siege_target_stop` and `crew_lifecycle` |
 | [aiv-troops-behaviour](aiv-troops-behaviour-recommended/) | `enabled` (the row 9/11/18 loading fix); the troop behaviour controls stay off |
 | [build-over-workers](build-over-workers-recommended/) | `buildings`, `walls`, `keepOnWalls` and `allies` |
-| [true-minimap-colours](true-minimap-colours-recommended/) | `colours`, `per_map`, `previews` and `high_ground_own`; speckles 50, brightness 110, height brightness 40, hill shading 100, slope shading 0; Full Minimap `dot_size` 2 |
+| [true-minimap-colours](true-minimap-colours-recommended/) | `colours`, `per_map`, `previews` and `high_ground_own`; speckles 20, brightness 110, height brightness 50, hill shading 150, slope shading 100; Full Minimap `dot_size` 2 |
 
 Both plugins carry their module's version and move with it when the module's version goes
 up. Plugins already ahead of a 0.x module keep their version until the module passes it.

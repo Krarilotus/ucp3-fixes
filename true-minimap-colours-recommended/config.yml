@@ -15,7 +15,7 @@ config-sparse:
             suggested-value: true
         speckles:
           contents:
-            suggested-value: 50
+            suggested-value: 20
         high_ground_own:
           contents:
             suggested-value: true
@@ -24,13 +24,13 @@ config-sparse:
             suggested-value: 110
         height_brightness:
           contents:
-            suggested-value: 40
+            suggested-value: 50
         hill_shading:
           contents:
-            suggested-value: 100
+            suggested-value: 150
         slope_shading:
           contents:
-            suggested-value: 0
+            suggested-value: 100
     full-minimap:
       config:
         dot_size:
